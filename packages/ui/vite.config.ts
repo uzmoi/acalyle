@@ -1,4 +1,4 @@
-import react from "@vitejs/plugin-react";
+import solid from "@solidjs/vite-plugin";
 import wywInJS from "@wyw-in-js/vite";
 import dts from "unplugin-dts/vite";
 import { coverageConfigDefaults, defineConfig } from "vitest/config";
@@ -6,7 +6,7 @@ import packageJson from "./package.json" with { type: "json" };
 
 export default defineConfig(({ command }) => ({
   plugins: [
-    react(),
+    solid(),
     wywInJS({
       include: ["**/*.{ts,tsx}"],
       sourceMap: true,

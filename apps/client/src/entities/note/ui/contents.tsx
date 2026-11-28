@@ -1,17 +1,18 @@
-import { cx, style } from "asarina";
+import { style } from "asarina";
+import type { Component } from "solid-js";
 import { tth } from "#/entities/theme";
 
-export const NoteContents: React.FC<{
+export const NoteContents: Component<{
   contents: string;
-}> = ({ contents }) => {
+}> = props => {
   return (
     <div
-      className={cx(
+      class={[
         ":uno: py-1 px-3 min-h-4 ws-pre-wrap break-all",
         style(tth.style("note-bg", "note-text")),
-      )}
+      ]}
     >
-      {contents}
+      {props.contents}
     </div>
   );
 };

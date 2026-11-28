@@ -1,74 +1,68 @@
 import { base } from "@acalyle/ui";
 import { createPlainEditor } from "editate";
-import { useEffect, useRef } from "react";
-import { parseTag } from "~/entities/tag";
+import { type Component, For, Match, Show, Switch, onSettled } from "solid-js";
+import { parseTag } from "#/entities/tag";
 import { lexQuery } from "../model/query";
 
-export const QueryInput: React.FC<{
+export const QueryInput: Component<{
   query: string;
   setQuery: (query: string) => void;
-}> = ({ query, setQuery }) => {
-  const ref = useRef<HTMLDivElement>(null);
+}> = props => {
+  // oxlint-disable-next-line no-unassigned-vars
+  let ref!: HTMLDivElement;
 
-  useEffect(() => {
-    if (ref.current == null) return;
+  onSettled(() => {
     const editor = createPlainEditor({
       text: "",
       singleline: true,
       onChange(value) {
-        setQuery(value);
+        props.setQuery(value);
       },
     });
-    return editor.input(ref.current);
-  }, [setQuery]);
+    return editor.input(ref);
+  });
 
   return (
-    <div className={base} ref={ref}>
-      {[...lexQuery(query)].map(({ type, content }, i) => {
-        switch (type) {
-          case "ignore": {
-            return <span key={i}>{content}</span>;
-          }
-          case "op": {
-            return (
-              <span key={i} className=":uno: text-orange">
-                {content}
+    <div class={base} ref={ref}>
+      <For each={[...lexQuery(props.query)]} keyed={false}>
+        {part => (
+          <Switch>
+            <Match when={part().type === "ignore"}>
+              <span>{part().content}</span>
+            </Match>
+            <Match when={part().type === "op"}>
+              <span class=":uno: text-orange">{part().content}</span>
+            </Match>
+            <Match when={part().type === "word:quoted"}>
+              <span class=":uno: text-green-2">
+                <For each={part().content.split(/(\\.)/gv)} keyed={false}>
+                  {(str, index) => (
+                    <span
+                      data-escape={!!(index & 1)}
+                      class=":uno: data-[escape=true]:text-cyan"
+                    >
+                      {str()}
+                    </span>
+                  )}
+                </For>
               </span>
-            );
-          }
-          case "word:quoted": {
-            return (
-              <span key={i} className=":uno: text-green-2">
-                {content.split(/(\\.)/gv).map((str, i) => (
-                  <span
-                    key={i}
-                    data-escape={!!(i & 1)}
-                    className=":uno: data-[escape=true]:text-cyan"
-                  >
-                    {str}
-                  </span>
-                ))}
+            </Match>
+            <Match when={part().type === "word"}>
+              <span>{part().content}</span>
+            </Match>
+            <Match when={part().type === "tag"}>
+              <span>
+                <span class=":uno: text-blue-3">
+                  {parseTag(part().content)!.symbol}
+                </span>
+                <Show when={parseTag(part().content)!.prop}>
+                  {prop => <span class=":uno: text-fuchsia-3">:{prop()}</span>}
+                </Show>
               </span>
-            );
-          }
-          case "word": {
-            return <span key={i}>{content}</span>;
-          }
-          case "tag": {
-            const tag = parseTag(content)!;
-
-            return (
-              <span key={i}>
-                <span className=":uno: text-blue-3">{tag.symbol}</span>
-                {tag.prop != null && (
-                  <span className=":uno: text-fuchsia-3">:{tag.prop}</span>
-                )}
-              </span>
-            );
-          }
-          // No Default: Returned in all cases.
-        }
-      })}
+            </Match>
+          </Switch>
+        )}
+      </For>
     </div>
   );
 };

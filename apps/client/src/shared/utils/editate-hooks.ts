@@ -3,7 +3,7 @@ import {
   type PlainEditorOptions,
   createPlainEditor,
 } from "editate";
-import { useCallback, useEffect, useEffectEvent, useState } from "react";
+import { createEffect } from "solid-js";
 
 type PlainDoc = {
   children: {
@@ -13,28 +13,23 @@ type PlainDoc = {
 
 export const useEditatePlainEditor = <T extends HTMLElement>(
   options: PlainEditorOptions,
-): readonly [React.Ref<T | null>, Editor<PlainDoc>] => {
-  const onChange = useEffectEvent(options.onChange);
+): readonly [React.RefCallback<T | null>, Editor<PlainDoc>] => {
+  const editor = createPlainEditor(options);
 
-  // oxlint-disable-next-line react/hook-use-state react-hooks/rules-of-hooks
-  const [editor] = useState(() => createPlainEditor({ ...options, onChange }));
+  const ref: React.RefCallback<T> = editorEl => {
+    if (editorEl == null) return;
 
-  const ref: React.RefCallback<T> = useCallback(
-    editorEl => {
-      if (editorEl == null) return;
+    return editor.input(editorEl);
+  };
 
-      return editor.input(editorEl);
+  createEffect(
+    () => !!options.readonly,
+    readonly => {
+      if (readonly !== editor.readonly) {
+        editor.readonly = readonly;
+      }
     },
-    [editor],
   );
-
-  const readonly = !!options.readonly;
-  useEffect(() => {
-    if (readonly !== editor.readonly) {
-      // oxlint-disable-next-line react/immutability
-      editor.readonly = readonly;
-    }
-  }, [editor, readonly]);
 
   return [ref, editor];
 };

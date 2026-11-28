@@ -1,26 +1,27 @@
-import { type Book, BookThumbnail, bookRefOf } from "#entities/book";
-import { Link } from "#shared/ui";
+import type { Component } from "solid-js";
+import { type Book, BookThumbnail, bookRefOf } from "#/entities/book";
+import { Link } from "#/shared/ui";
 
-export const BookPagesHeader: React.FC<{
+export const BookPagesHeader: Component<{
   book: Book;
-}> = ({ book }) => {
+}> = props => {
   return (
-    <header className=":uno: flex gap-4 items-center">
+    <header class=":uno: flex gap-4 items-center">
       <BookThumbnail
-        thumbnail={book.thumbnail}
-        className=":uno: size-14 rounded-2"
+        thumbnail={props.book.thumbnail}
+        class=":uno: size-14 rounded-2"
       />
       <div>
-        <h2 className=":uno: text-2xl">
+        <h2 class=":uno: text-2xl">
           <Link
             to="/books/$bookRef"
-            params={{ bookRef: bookRefOf(book) }}
-            className=":uno: decoration-none"
+            params={{ bookRef: bookRefOf(props.book) }}
+            class=":uno: decoration-none"
           >
-            {book.title}
+            {props.book.title}
           </Link>
         </h2>
-        <p className=":uno: text-xs text-gray">{book.description}</p>
+        <p class=":uno: text-xs text-gray">{props.book.description}</p>
       </div>
     </header>
   );

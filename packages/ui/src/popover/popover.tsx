@@ -1,134 +1,122 @@
-import { useStore } from "@nanostores/react";
-import { cx, style } from "asarina";
+import type { ComponentProps, JSX } from "@solidjs/web";
+import { style } from "asarina";
 import { timeout } from "emnorst";
 import { onSet } from "nanostores";
 import {
+  type Component,
   createContext,
-  useCallback,
+  createEffect,
+  omit,
   useContext,
-  useEffect,
-  useId,
-} from "react";
+} from "solid-js";
 import { useTransitionStatus } from "../base/use-transition-status";
 import { Button } from "../control/button";
 import { theme } from "../theme";
-import { $popover } from "./store";
+import type { Omit } from "../types";
+import { $popover, useStore } from "./store";
 
-const PopoverIdContext = /* #__PURE__ */ createContext<string | undefined>(
-  undefined,
-);
+const PopoverIdContext = createContext<string>();
 
-export interface PopoverProps extends React.ComponentProps<"div"> {
+export interface PopoverProps extends ComponentProps<"div"> {
   onOpen?: () => void;
   onClose?: () => void;
 }
 
-export const Popover: React.FC<PopoverProps> & {
+export const Popover: Component<PopoverProps> & {
   Button: typeof PopoverButton;
   Content: typeof PopoverContent;
-} = ({ className, onOpen, onClose, children, ...restProps }) => {
-  const popoverId = useId();
+} = props => {
+  const rest = omit(props, "class", "onOpen", "onClose", "children");
 
-  useEffect(() => {
-    if (onOpen == null && onClose == null) return;
+  const popoverId = ":popover:id:";
 
-    return onSet($popover, ({ newValue: openedPopoverId }) => {
-      const prevPopoverId = $popover.get();
+  createEffect(
+    () => [props.onOpen, props.onClose],
+    ([onOpen, onClose]) => {
+      if (onOpen == null && onClose == null) return;
 
-      if (prevPopoverId !== popoverId && openedPopoverId === popoverId) {
-        onOpen?.();
-      }
+      return onSet($popover, ({ newValue: openedPopoverId }) => {
+        const prevPopoverId = $popover.get();
 
-      if (prevPopoverId === popoverId && openedPopoverId !== popoverId) {
-        onClose?.();
-      }
-    });
-  }, [popoverId, onOpen, onClose]);
+        if (prevPopoverId !== popoverId && openedPopoverId === popoverId) {
+          onOpen?.();
+        }
+
+        if (prevPopoverId === popoverId && openedPopoverId !== popoverId) {
+          onClose?.();
+        }
+      });
+    },
+  );
 
   return (
-    <div
-      {...restProps}
-      className={cx(style({ position: "relative" }), className)}
-    >
-      <PopoverIdContext value={popoverId}>{children}</PopoverIdContext>
+    <div {...rest} class={[style({ position: "relative" }), props.class]}>
+      <PopoverIdContext value={popoverId}>{props.children}</PopoverIdContext>
     </div>
   );
 };
 
 export interface PopoverButtonProps extends Omit<
-  React.ComponentProps<typeof Button>,
+  ComponentProps<typeof Button>,
   "aria-expanded" | "aria-controls"
-> {}
+> {
+  onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent>;
+}
 
-const PopoverButton: React.FC<PopoverButtonProps> = props => {
+const PopoverButton: Component<PopoverButtonProps> = props => {
   const popoverId = useContext(PopoverIdContext);
   const openedPopoverId = useStore($popover);
-  const isOpen = popoverId === openedPopoverId;
+  const isOpen = (): boolean => popoverId === openedPopoverId();
 
-  const { onClick } = props;
-  const actualOnClick = useCallback(
-    (e: React.MouseEvent<HTMLButtonElement>) => {
-      e.stopPropagation();
-      onClick?.(e);
-      $popover.set($popover.get() === popoverId ? null : (popoverId ?? null));
-    },
-    [onClick, popoverId],
-  );
+  const onClick: JSX.EventHandler<HTMLButtonElement, MouseEvent> = (
+    event,
+  ): void => {
+    event.stopPropagation();
+    props.onClick?.(event);
+    $popover.set($popover.get() === popoverId ? null : (popoverId ?? null));
+  };
 
   return (
     <Button
       {...props}
-      aria-expanded={isOpen}
+      aria-expanded={`${isOpen()}`}
       aria-controls={popoverId}
-      onClick={actualOnClick}
+      onClick={onClick}
     />
   );
 };
 
-// eslint-disable-next-line pure-module/pure-module
 Popover.Button = PopoverButton;
-if (import.meta.env.DEV) {
-  // eslint-disable-next-line pure-module/pure-module
-  Popover.Button.displayName = "Popover.Button";
-}
 
 const TRANSITION_DURATION = 200;
 const transition = (): Promise<void> => timeout(TRANSITION_DURATION);
 
-export interface PopoverContentProps extends Omit<
-  React.ComponentProps<"div">,
-  "id"
-> {
+export interface PopoverContentProps extends Omit<ComponentProps<"div">, "id"> {
   closeOnClick?: boolean;
+  onClick?: JSX.EventHandler<HTMLDivElement, MouseEvent>;
 }
 
-const PopoverContent: React.FC<PopoverContentProps> = ({
-  closeOnClick,
-  onClick,
-  className,
-  children,
-  ...restProps
-}) => {
+const PopoverContent: Component<PopoverContentProps> = props => {
+  const rest = omit(props, "class", "closeOnClick", "onClick", "children");
   const popoverId = useContext(PopoverIdContext);
   const openedPopoverId = useStore($popover);
-  const isOpen = popoverId === openedPopoverId;
+  const isOpen = (): boolean => popoverId === openedPopoverId();
   const status = useTransitionStatus({ show: isOpen, transition });
 
-  const actualOnClick =
-    closeOnClick ? onClick : (
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        e.stopPropagation();
-        onClick?.(e);
-      }
-    );
+  const onClick: JSX.EventHandler<HTMLDivElement, MouseEvent> = event => {
+    if (!props.closeOnClick) {
+      event.stopPropagation();
+    }
+    props.onClick?.(event);
+  };
 
   return (
     <div
-      {...restProps}
+      {...rest}
       id={popoverId}
-      data-open={isOpen}
-      data-status={status}
-      className={cx(
+      data-open={`${isOpen()}`}
+      data-status={status()}
+      class={[
         style({
           position: "absolute",
           background: theme("paper-bg"),
@@ -139,18 +127,13 @@ const PopoverContent: React.FC<PopoverContentProps> = ({
           '&[data-open="false"]': { opacity: 0 },
           '&[data-status="exited"]': { visibility: "hidden" },
         }),
-        className,
-      )}
-      onClick={actualOnClick}
+        props.class,
+      ]}
+      onClick={onClick}
     >
-      {status === "exited" || children}
+      {status() === "exited" || props.children}
     </div>
   );
 };
 
-// eslint-disable-next-line pure-module/pure-module
 Popover.Content = PopoverContent;
-if (import.meta.env.DEV) {
-  // eslint-disable-next-line pure-module/pure-module
-  Popover.Content.displayName = "Popover.Content";
-}

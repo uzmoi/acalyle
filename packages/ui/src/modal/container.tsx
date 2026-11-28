@@ -1,36 +1,37 @@
-import { cx, style } from "asarina";
+import type { JSX } from "@solidjs/web";
+import { style } from "asarina";
+import { type Element, Show, untrack } from "solid-js";
 import { theme } from "../theme";
 import { useModalContainer } from "./hook";
 import type { Modal } from "./modal";
 
 export interface ModalContainerProps<T> {
   modal: Modal<T, unknown>;
-  render: (data: NoInfer<T>) => React.ReactNode;
-  className?: string;
-  onClickBackdrop?: React.MouseEventHandler<HTMLDivElement>;
+  render: (data: NoInfer<T>) => Element;
+  class?: JSX.ClassValue;
+  onClickBackdrop?: JSX.EventHandler<HTMLDivElement, MouseEvent>;
 }
 
 const TRANSITION_DURATION = 200;
 
-export const ModalContainer = <T,>({
-  modal,
-  render,
-  className,
-  onClickBackdrop,
-}: ModalContainerProps<T>): React.ReactElement | null => {
-  const handleClickBackdrop = (e: React.MouseEvent<HTMLDivElement>): void => {
-    if (e.target !== e.currentTarget) return;
-    onClickBackdrop?.(e);
-    if (e.defaultPrevented) return;
-    void modal.close();
+export const ModalContainer = <T,>(
+  props: ModalContainerProps<T>,
+): Element | null => {
+  const onClickBackdrop: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
+    event,
+  ): void => {
+    if (event.target !== event.currentTarget) return;
+    props.onClickBackdrop?.(event);
+    if (event.defaultPrevented) return;
+    void props.modal.close();
   };
 
-  const [state, status] = useModalContainer(modal);
+  const [state, status] = useModalContainer(untrack(() => props.modal));
 
   return (
     <div
-      data-modal-status={status}
-      className={cx(
+      data-modal-status={status()}
+      class={[
         style({
           position: "fixed",
           inset: 0,
@@ -45,12 +46,12 @@ export const ModalContainer = <T,>({
             visibility: "hidden",
           },
         }),
-        className,
-      )}
+        props.class,
+      ]}
       data-testid="modal_backdrop"
-      onClick={handleClickBackdrop}
+      onClick={onClickBackdrop}
     >
-      {state && render(state.data)}
+      <Show when={state()}>{state => props.render(state().data)}</Show>
     </div>
   );
 };

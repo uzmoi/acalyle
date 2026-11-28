@@ -1,12 +1,15 @@
-/* eslint-disable pure-module/pure-module */
-import { cx, style } from "asarina";
+import type { ComponentProps } from "@solidjs/web";
+import { style } from "asarina";
+import { type Component, omit } from "solid-js";
 import { theme, varName } from "../theme";
 
-export const ControlGroup: React.FC<React.ComponentProps<"div">> = props => {
-  return <div {...props} className={cx(group, props.className)} />;
-};
-
 const group = style({ display: "inline-block" });
+
+export const ControlGroup: Component<ComponentProps<"div">> = props => {
+  const rest = omit(props, "class");
+
+  return <div {...rest} class={[group, props.class]} />;
+};
 
 export const reset = style({
   padding: 0,

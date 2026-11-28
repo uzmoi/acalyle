@@ -1,19 +1,18 @@
 import { type Theme, createTheme } from "@acalyle/ui";
 import type { Preview } from "@storybook/react-vite";
+import { style } from "asarina";
+import type { FlowComponent } from "solid-js";
 import {
   FALLBACK_THEME,
   createThemeDefinitionStyle,
   tth,
 } from "#/entities/theme";
-import { cx, style } from "asarina";
 import { defaultThemeClassName } from "../theme";
 
-const ThemeProvider: React.FC<{
-  children: React.ReactNode;
-}> = ({ children }) => {
+const ThemeProvider: FlowComponent = props => {
   return (
     <div
-      className={cx(
+      class={[
         defaultThemeClassName,
         ":uno: font-sans",
         style({
@@ -27,10 +26,10 @@ const ThemeProvider: React.FC<{
           } as Theme),
           ...tth.style("ui-text"),
         }),
-      )}
+      ]}
       style={createThemeDefinitionStyle(FALLBACK_THEME)}
     >
-      {children}
+      {props.children}
     </div>
   );
 };

@@ -16,7 +16,7 @@
   "env": {
     "builtin": true,
   },
-  "plugins": ["unicorn", "typescript", "import", "react"],
+  "plugins": ["unicorn", "typescript", "import"],
   "categories": {
     "correctness": "error",
     "restriction": "error",

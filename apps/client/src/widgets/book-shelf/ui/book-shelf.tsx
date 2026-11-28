@@ -1,20 +1,21 @@
-import { cx, style } from "asarina";
+import { style } from "asarina";
+import { type Component, For } from "solid-js";
 import type { Book } from "#/entities/book";
 import { BookCover } from "./book-cover";
 
-export const BookShelf: React.FC<{
+export const BookShelf: Component<{
   books: readonly Book[];
-}> = ({ books }) => {
+}> = props => {
   return (
     <div
-      className={cx(
+      class={[
         ":uno: grid gap-x-5 gap-y-3",
         style({ gridTemplateColumns: "repeat(auto-fill, minmax(24rem, 1fr))" }),
-      )}
+      ]}
     >
-      {books.map(book => (
-        <BookCover key={book.id} book={book} />
-      ))}
+      <For each={props.books} keyed={book => book.id}>
+        {book => <BookCover book={book()} />}
+      </For>
     </div>
   );
 };

@@ -1,12 +1,14 @@
-import { cx, style } from "asarina";
+import { type ComponentProps, dynamic } from "@solidjs/web";
+import { style } from "asarina";
+import { type Component, omit } from "solid-js";
 
 export type ListVariant = "default" | "unstyled";
 
-interface UnorderedListProps extends React.ComponentProps<"ul"> {
+interface UnorderedListProps extends ComponentProps<"ul"> {
   ordered?: false;
 }
 
-interface OrderedListProps extends React.ComponentProps<"ol"> {
+interface OrderedListProps extends ComponentProps<"ol"> {
   ordered: true;
 }
 
@@ -14,29 +16,25 @@ export type ListProps = (UnorderedListProps | OrderedListProps) & {
   variant?: ListVariant;
 };
 
-export const List: React.FC<ListProps> & {
+export const List: Component<ListProps> & {
   Item: ListItemComponent;
-} = ({ ordered, variant = "unstyled", className, ...restProps }) => {
-  // ref の型が合わなくなるので ul に偽装
-  const Component = ordered ? ("ol" as string as "ul") : "ul";
+} = props => {
+  const rest = omit(props, "ordered", "variant", "class");
+  const Component = dynamic(() => (props.ordered ? "ol" : "ul"));
+
   return (
     <Component
-      {...restProps}
-      className={cx(
-        variant === "unstyled" && style({ paddingLeft: 0, listStyle: "none" }),
-        className,
-      )}
+      {...rest}
+      class={[
+        props.variant !== "default" &&
+          style({ paddingLeft: 0, listStyle: "none" }),
+        props.class,
+      ]}
     />
   );
 };
 
-type ListItemComponent = React.FC<React.ComponentProps<"li">>;
-// eslint-disable-next-line pure-module/pure-module
+type ListItemComponent = Component<ComponentProps<"li">>;
 List.Item = props => {
   return <li {...props} />;
 };
-
-if (import.meta.env.DEV) {
-  // eslint-disable-next-line pure-module/pure-module
-  List.Item.displayName = "List.Item";
-}

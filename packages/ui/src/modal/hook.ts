@@ -1,18 +1,16 @@
 import { timeout } from "emnorst";
-import { useDebugValue, useEffect, useState } from "react";
+import { createSignal, onSettled } from "solid-js";
 import type { Modal } from "./modal";
 
 export type State<TData> =
-  | { type: "open"; data: TData }
-  | { type: "closing"; data: TData }
-  | null;
+  { type: "open"; data: TData } | { type: "closing"; data: TData } | null;
 
 export const useModalContainer = <TData, TResult>(
   modal: Modal<TData, TResult>,
-): [State<TData>, "open" | "closing" | "closed"] => {
-  const [state, setState] = useState<State<TData>>(null);
+): [() => State<TData>, () => "open" | "closing" | "closed"] => {
+  const [state, setState] = createSignal<State<TData>>(null);
 
-  useEffect(() => {
+  onSettled(() => {
     return modal.registerContainer({
       async open(data: TData) {
         // XXX: なんでかわからんが同期的にsetStateすると無視される場合があり、その対策。
@@ -31,9 +29,9 @@ export const useModalContainer = <TData, TResult>(
         setState(null);
       },
     });
-  }, [modal]);
+  });
 
-  useEffect(() => {
+  onSettled(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
       if (!e.defaultPrevented && e.key === "Escape" && modal.isOpen()) {
         e.preventDefault();
@@ -45,9 +43,7 @@ export const useModalContainer = <TData, TResult>(
     return () => {
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [modal]);
+  });
 
-  useDebugValue(state);
-
-  return [state, state?.type ?? "closed"];
+  return [state, () => state()?.type ?? "closed"];
 };

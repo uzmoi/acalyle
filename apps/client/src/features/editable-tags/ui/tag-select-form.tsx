@@ -1,42 +1,42 @@
 import { TextInput } from "@acalyle/ui";
-import { useId, useState } from "react";
-import type { BookId } from "~/entities/book";
-import type { TagSymbol } from "~/entities/tag";
+import { type Component, createSignal } from "solid-js";
+import type { BookId } from "#/entities/book";
+import type { TagSymbol } from "#/entities/tag";
 import { TagSelectList } from "./tag-select-list";
 
 const focus = (el: HTMLElement | null): void => {
   el?.focus();
 };
 
-export const TagSelectForm: React.FC<{
+export const TagSelectForm: Component<{
   bookId: BookId;
   selection: ReadonlySet<TagSymbol>;
   addTag: (tag: TagSymbol) => void;
   removeTag: (tag: TagSymbol) => void;
-}> = ({ bookId, selection, addTag, removeTag }) => {
-  const id = useId();
-  const [query, setQuery] = useState("");
+}> = props => {
+  const id = "useId:TagSelectForm";
+  const [query, setQuery] = createSignal("");
 
   return (
-    <div className=":uno: line-height-none">
-      <div className=":uno: b b-b-zinc-600 b-b-solid p-1">
-        <label htmlFor={id} className=":uno: px-1 text-xs">
+    <div class=":uno: line-height-none">
+      <div class=":uno: b b-b-zinc-600 b-b-solid p-1">
+        <label for={id} class=":uno: px-1 text-xs">
           タグ検索
         </label>
         <TextInput
           ref={focus}
           id={id}
-          value={query}
+          value={query()}
           onValueChange={setQuery}
-          className=":uno: mt-1"
+          class=":uno: mt-1"
         />
       </div>
       <TagSelectList
-        bookId={bookId}
-        query={query}
-        selection={selection}
-        addTag={addTag}
-        removeTag={removeTag}
+        bookId={props.bookId}
+        query={query()}
+        selection={props.selection}
+        addTag={props.addTag}
+        removeTag={props.removeTag}
       />
     </div>
   );

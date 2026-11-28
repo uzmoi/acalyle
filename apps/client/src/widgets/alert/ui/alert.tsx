@@ -1,28 +1,31 @@
-import { LuCircleAlert } from "react-icons/lu";
+import { CircleAlertIcon } from "@lucide/solid";
+import type { Component } from "solid-js";
 import { getErrorMessage } from "../model";
 
-export const Alert: React.FC<{
+export const Alert: Component<{
   title: string;
   detail?: string;
   error?: unknown;
-}> = ({ title, detail, error }) => {
+}> = props => {
   return (
     <section
       role="alert"
-      className=":uno: b b-rose-5 rounded b-solid bg-rose-950 px-4 py-3 text-center"
+      class=":uno: b b-rose-5 rounded b-solid bg-rose-950 px-4 py-3 text-center"
     >
-      <h2 className=":uno: mb-1 line-height-none">
-        <LuCircleAlert size={24} />
-        <span className=":uno: ml-2 text-base">{title}</span>
+      <h2 class=":uno: mb-1 line-height-none">
+        <CircleAlertIcon size={24} />
+        <span class=":uno: ml-2 text-base">{props.title}</span>
       </h2>
-      <p className=":uno: text-xs">{detail ?? getErrorMessage(error)}</p>
-      {error instanceof Error && (
-        <details className=":uno: mt-2 open:">
-          <summary className=":uno: text-sm cursor-pointer">
+      <p class=":uno: text-xs">
+        {props.detail ?? getErrorMessage(props.error)}
+      </p>
+      {props.error instanceof Error && (
+        <details class=":uno: mt-2 open:">
+          <summary class=":uno: text-sm cursor-pointer">
             Error stacktrace
           </summary>
-          <pre className=":uno: text-xs p-2 text-start mx-auto w-fit max-w-full overflow-auto font-mono">
-            {error.stack ?? error.toString()}
+          <pre class=":uno: text-xs p-2 text-start mx-auto w-fit max-w-full overflow-auto font-mono">
+            {props.error.stack ?? props.error.toString()}
           </pre>
         </details>
       )}

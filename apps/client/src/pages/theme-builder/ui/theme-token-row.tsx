@@ -1,8 +1,8 @@
 import { Button, Popover, Select, Spacer, TextInput } from "@acalyle/ui";
-import { cx, style } from "asarina";
-import { useState } from "react";
+import { LinkIcon, UnlinkIcon } from "@lucide/solid";
+import { style } from "asarina";
 import { HexAlphaColorPicker } from "react-colorful";
-import { LuLink, LuUnlink } from "react-icons/lu";
+import { type Component, createSignal } from "solid-js";
 import {
   THEME_TOKEN_KEYS,
   type Theme,
@@ -15,37 +15,35 @@ import {
   tth,
 } from "#/entities/theme";
 
-export const ThemeTokenRow: React.FC<{
+export const ThemeTokenRow: Component<{
   tokenKey: ThemeTokenKey;
   theme: Theme;
   onChange: (value: ThemeTokenValue) => void;
-}> = ({ tokenKey, theme, onChange }) => {
-  const [string, setString] = useState<string>();
+}> = props => {
+  const [string, setString] = createSignal<string>();
 
-  const value = theme[tokenKey];
-  const color = getColor(theme, tokenKey);
+  const value = props.theme[props.tokenKey];
+  const color = getColor(props.theme, props.tokenKey);
 
   if (isLinkTokenValue(value)) {
     return (
-      <Popover className=":uno: flex gap-3 items-center">
+      <Popover class=":uno: flex gap-3 items-center">
         <Button
-          className=":uno: align-middle p-0 size-7"
+          class=":uno: align-middle p-0 size-7"
           onClick={() => {
-            onChange(color);
+            props.onChange(color);
           }}
         >
-          <LuLink
-            className=":uno: align-bottom [:is(:hover,:focus-visible)>&]:hidden"
-            title="Unlink"
-          />
-          <LuUnlink
-            className=":uno: align-bottom [:not(:hover,:focus-visible)>&]:hidden"
-            title="Unlink"
-          />
+          <LinkIcon class=":uno: align-bottom [:is(:hover,:focus-visible)>&]:hidden">
+            <title>Unlink</title>
+          </LinkIcon>
+          <UnlinkIcon class=":uno: align-bottom [:not(:hover,:focus-visible)>&]:hidden">
+            <title>Unlink</title>
+          </UnlinkIcon>
         </Button>
-        <div className=":uno: font-mono">
-          <p>{tokenKey}</p>
-          <p className={cx(":uno: text-xs", style(tth.style("ui-muted-text")))}>
+        <div class=":uno: font-mono">
+          <p>{props.tokenKey}</p>
+          <p class={[":uno: text-xs", style(tth.style("ui-muted-text"))]}>
             {/* slice で先頭の '$' を取り除く */}
             Linked to {value.slice(1)}
           </p>
@@ -57,57 +55,61 @@ export const ThemeTokenRow: React.FC<{
   const hexColor: `#${string}` = color === "transparent" ? "#0000" : color;
 
   return (
-    <Popover className=":uno: flex gap-3 items-center">
+    <Popover class=":uno: flex gap-3 items-center">
       <Popover.Button
-        className=":uno: align-middle p-0 size-7"
-        style={{ backgroundColor: color }}
+        class=":uno: align-middle p-0 size-7"
+        style={{ "background-color": color }}
         aria-label="Color picker"
       />
-      <Popover.Content className=":uno: top-[calc(100%+0.25rem)] z-1 p-2">
+      <Popover.Content class=":uno: top-[calc(100%+0.25rem)] z-1 p-2">
         <HexAlphaColorPicker
           color={hexColor}
-          // onChange の引数は color に有効な hex color を渡す限り hex color
-          onChange={onChange as (newColor: string) => void}
+          onChange={newColor => {
+            // newColor は color prop に有効な hex color を渡す限り hex color
+            props.onChange(newColor as ThemeTokenValue);
+          }}
         />
         <Spacer size="0.5rem" />
         <TextInput
-          value={string ?? color}
+          value={string() ?? color}
           onValueChange={string => {
             setString(string);
             if (isColor(string)) {
-              onChange(string);
+              props.onChange(string);
             }
           }}
           onBlur={() => {
             setString(undefined);
           }}
-          className=":uno: font-mono w-[200px]"
+          class=":uno: font-mono w-[200px]"
         />
         <Spacer size="0.5rem" />
         <Select
-          className=":uno: font-mono w-[200px]"
-          defaultValue=""
-          // オプションは全て有効なリンク
-          onValueChange={onChange as (value: string) => void}
+          class=":uno: font-mono w-[200px]"
+          onValueChange={value => {
+            // オプションは全て有効なリンク
+            props.onChange(value as ThemeTokenValue);
+          }}
           aria-label="Link"
         >
-          <Select.Option value="" disabled className=":uno: hidden">
+          <Select.Option value="" disabled class=":uno: hidden">
             Link
           </Select.Option>
           {THEME_TOKEN_KEYS.map(key => (
             <Select.Option
-              key={key}
               value={`$${key}`}
-              disabled={key === tokenKey || isLinkTokenValue(theme[key])}
+              disabled={
+                key === props.tokenKey || isLinkTokenValue(props.theme[key])
+              }
             >
               {key}
             </Select.Option>
           ))}
         </Select>
       </Popover.Content>
-      <div className=":uno: font-mono">
-        <p>{tokenKey}</p>
-        <p className={cx(":uno: text-xs", style(tth.style("ui-muted-text")))}>
+      <div class=":uno: font-mono">
+        <p>{props.tokenKey}</p>
+        <p class={[":uno: text-xs", style(tth.style("ui-muted-text"))]}>
           {normalizeColor(color)}
         </p>
       </div>

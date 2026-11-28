@@ -1,6 +1,7 @@
 export * from "./editate-hooks";
 /** @public */
 export { type RegisterRebrand, rebrand } from "./rebrand";
+export * from "./submit";
 
 // oxlint-disable-next-line func-style
 export function invariant(

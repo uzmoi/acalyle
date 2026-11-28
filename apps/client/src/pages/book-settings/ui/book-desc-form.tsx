@@ -1,26 +1,34 @@
 import { Button } from "@acalyle/ui";
-import { useState } from "react";
-import type { BookId } from "~/entities/book";
-import { DescriptionField, MAX_DESCRIPTION_LENGTH } from "~/features/book-form";
+import { type Component, createSignal } from "solid-js";
+import type { BookId } from "#/entities/book";
+import { DescriptionField, MAX_DESCRIPTION_LENGTH } from "#/features/book-form";
+import { submit } from "#/shared/utils";
 import { changeBookDescription } from "../model";
 
-export const BookDescriptionForm: React.FC<{
+export const BookDescriptionForm: Component<{
   bookId: BookId;
   currentDescription: string;
-}> = ({ bookId, currentDescription }) => {
-  const [description, setDescription] = useState(currentDescription);
+}> = props => {
+  const [description, setDescription] = createSignal(
+    () => props.currentDescription,
+  );
 
   const action = async (): Promise<void> => {
-    await changeBookDescription(bookId, description);
+    await changeBookDescription(props.bookId, description());
   };
 
   return (
-    <form action={action} className=":uno: flex items-end gap-4">
-      <DescriptionField value={description} onChange={setDescription} />
+    <form onSubmit={submit(action)} class=":uno: flex items-end gap-4">
+      <DescriptionField
+        value={description()}
+        onChange={description => {
+          setDescription(description);
+        }}
+      />
       <Button
         type="submit"
-        className=":uno: mb-5"
-        disabled={description.length > MAX_DESCRIPTION_LENGTH}
+        class=":uno: mb-5"
+        disabled={description().length > MAX_DESCRIPTION_LENGTH}
       >
         Change
       </Button>

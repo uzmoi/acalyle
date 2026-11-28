@@ -51,6 +51,7 @@ rrggbbff
 rustc
 rustls
 serde
+solidjs
 sqlx
 tauri
 testid

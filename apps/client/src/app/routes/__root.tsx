@@ -1,5 +1,5 @@
-import { Outlet, createRootRoute } from "@tanstack/react-router";
-import { Suspense, lazy } from "react";
+import { Outlet, createRootRoute } from "@tanstack/solid-router";
+import { lazy, Loading, type Component } from "solid-js";
 
 const Devtools =
   import.meta.env.DEV ?
@@ -14,13 +14,13 @@ const Devtools =
     })
   : () => null;
 
-const Root: React.FC = () => {
+const Root: Component = () => {
   return (
     <div>
       <Outlet />
-      <Suspense>
+      <Loading>
         <Devtools />
-      </Suspense>
+      </Loading>
     </div>
   );
 };

@@ -1,13 +1,14 @@
-import { createFileRoute, notFound, useParams } from "@tanstack/react-router";
-import { type BookRef, fetchBookByRef } from "#entities/book";
-import { Link } from "#shared/ui";
+import { createFileRoute, notFound, useParams } from "@tanstack/solid-router";
+import type { Component } from "solid-js";
+import { type BookRef, fetchBookByRef } from "#/entities/book";
+import { Link } from "#/shared/ui";
 
-const ErrorComponent: React.FC = () => {
-  const { bookRef } = useParams({ from: Route.fullPath });
+const ErrorComponent: Component = () => {
+  const params = useParams({ from: Route.fullPath });
 
   return (
-    <div className=":uno: px-8 py-4 text-center">
-      <p>Book {bookRef} not found</p>
+    <div class=":uno: px-8 py-4 text-center">
+      <p>Book {params().bookRef} not found</p>
       <Link to="/books">Return /books</Link>
     </div>
   );

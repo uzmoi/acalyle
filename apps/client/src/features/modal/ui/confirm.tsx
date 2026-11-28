@@ -1,26 +1,26 @@
 import { Button, ControlGroup } from "@acalyle/ui";
-import { useCallback } from "react";
-import { BiError } from "react-icons/bi";
+import { CircleExclamationPointIcon } from "@lucide/solid";
+import type { Component } from "solid-js";
 
-export const ConfirmForm: React.FC<{
+export const ConfirmForm: Component<{
   message: string;
   close: (ok: boolean) => void;
-}> = ({ message, close }) => {
-  const ok = useCallback(() => {
-    close(true);
-  }, [close]);
+}> = props => {
+  const ok = (): void => {
+    props.close(true);
+  };
 
-  const cancel = useCallback(() => {
-    close(false);
-  }, [close]);
+  const cancel = (): void => {
+    props.close(false);
+  };
 
   return (
-    <form action={ok} className=":uno: p-5">
+    <form onSubmit={ok} class=":uno: p-5">
       <p>
-        <BiError className=":uno: align-top text-red mr-1 text-3xl" />
-        <span className=":uno: text-size-xl">{message}</span>
+        <CircleExclamationPointIcon class=":uno: align-top text-red mr-1 text-3xl" />
+        <span class=":uno: text-size-xl">{props.message}</span>
       </p>
-      <div className=":uno: mx-auto mt-3 w-fit">
+      <div class=":uno: mx-auto mt-3 w-fit">
         <ControlGroup>
           <Button onClick={cancel}>cancel</Button>
           <Button type="submit">ok</Button>

@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { NewBookPage } from "~/pages/new-book";
+import { createFileRoute } from "@tanstack/solid-router";
+import type { Component } from "solid-js";
+import { NewBookPage } from "#/pages/new-book";
 
-const RouteComponent: React.FC = () => {
+const RouteComponent: Component = () => {
   return <NewBookPage />;
 };
 

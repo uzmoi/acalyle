@@ -1,9 +1,8 @@
-import { memoize } from "es-toolkit";
-import { use } from "react";
+import { createMemo } from "solid-js";
 import { fetchBookDetail } from "../api";
 import type { BookDetail, BookId } from "./types";
 
-const memoizedFetchBookDetail = /* #__PURE__ */ memoize(fetchBookDetail);
-
-export const useBookDetail = (bookId: BookId): BookDetail | null =>
-  use(memoizedFetchBookDetail(bookId)).unwrap();
+export const useBookDetail = (bookId: BookId): BookDetail | null => {
+  const result = createMemo(() => fetchBookDetail(bookId));
+  return result().unwrap();
+};

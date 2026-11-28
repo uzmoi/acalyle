@@ -2,15 +2,18 @@ import {
   createFileRoute,
   useLoaderData,
   useParams,
-} from "@tanstack/react-router";
-import type { NoteId } from "~/entities/note";
-import { NotePage } from "~/pages/note";
+} from "@tanstack/solid-router";
+import type { Component } from "solid-js";
+import type { NoteId } from "#/entities/note";
+import { NotePage } from "#/pages/note";
 
-const RouteComponent: React.FC = () => {
-  const { book } = useLoaderData({ from: Route.parentRoute.id });
-  const { noteId } = useParams({ from: Route.fullPath });
+const RouteComponent: Component = () => {
+  const loaderData = useLoaderData({ from: Route.parentRoute.id });
+  const params = useParams({ from: Route.fullPath });
 
-  return <NotePage book={book} noteId={noteId as NoteId} />;
+  return (
+    <NotePage book={loaderData().book} noteId={params().noteId as NoteId} />
+  );
 };
 
 export const Route = createFileRoute("/books/$bookRef/$noteId")({

@@ -1,41 +1,47 @@
-import { cx, style } from "asarina";
-import { use } from "react";
-import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
+import { ChevronLeftIcon, ChevronRightIcon } from "@lucide/solid";
+import { style } from "asarina";
+import { type Component, createMemo } from "solid-js";
 import { tth } from "#/entities/theme";
 import { Link } from "#/shared/ui";
 import { BookShelf } from "#/widgets/book-shelf";
 import type { BooksPage as IBooksPage } from "../api";
 
-export const BooksPage: React.FC<{
+export const BooksPage: Component<{
   query: string | undefined;
   fetchingPage: Promise<IBooksPage>;
-}> = ({ query, fetchingPage }) => {
-  const { books, pageInfo } = use(fetchingPage);
+}> = props => {
+  const page = createMemo(() => props.fetchingPage);
 
   return (
     <div>
-      <BookShelf books={books} />
+      <BookShelf books={page().books} />
       <div
-        className={cx(
+        class={[
           ":uno: mt flex justify-between pt-1",
           style({ borderTop: tth("1px solid $ui-border") }),
-        )}
+        ]}
       >
         <Link
           to="/books"
-          search={{ query, before: pageInfo.startCursor ?? undefined }}
-          disabled={!pageInfo.hasPreviousPage}
+          search={{
+            query: props.query,
+            before: page().pageInfo.startCursor ?? undefined,
+          }}
+          disabled={!page().pageInfo.hasPreviousPage}
         >
-          <BiChevronLeft />
-          <span className=":uno: ml-1">Prev</span>
+          <ChevronLeftIcon />
+          <span class=":uno: ml-1">Prev</span>
         </Link>
         <Link
           to="/books"
-          search={{ query, after: pageInfo.endCursor ?? undefined }}
-          disabled={!pageInfo.hasNextPage}
+          search={{
+            query: props.query,
+            after: page().pageInfo.endCursor ?? undefined,
+          }}
+          disabled={!page().pageInfo.hasNextPage}
         >
-          <span className=":uno: mr-1">Next</span>
-          <BiChevronRight />
+          <span class=":uno: mr-1">Next</span>
+          <ChevronRightIcon />
         </Link>
       </div>
     </div>

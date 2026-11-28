@@ -1,37 +1,29 @@
-import { useEffect, useRef } from "react";
+import type { ComponentProps } from "@solidjs/web";
+import { type Component, omit, onSettled } from "solid-js";
 
 export interface IntersectionProps
-  extends IntersectionObserverInit,
-    React.ComponentProps<"div"> {
+  extends IntersectionObserverInit, ComponentProps<"div"> {
   onIntersection: (entry: IntersectionObserverEntry) => void;
 }
 
-export const Intersection: React.FC<IntersectionProps> = ({
-  onIntersection,
-  root,
-  rootMargin,
-  threshold,
-  ...restProps
-}) => {
-  const el = useRef<HTMLDivElement>(null);
+export const Intersection: Component<IntersectionProps> = props => {
+  const rest = omit(props, "onIntersection", "root", "rootMargin", "threshold");
 
-  useEffect(() => {
-    if (el.current == null) return;
+  // oxlint-disable-next-line no-unassigned-vars
+  let el!: HTMLDivElement;
 
-    const observer = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          onIntersection(entry);
-        }
-      },
-      { root, rootMargin, threshold },
-    );
+  onSettled(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        props.onIntersection(entry);
+      }
+    }, props);
 
-    observer.observe(el.current);
+    observer.observe(el);
     return () => {
       observer.disconnect();
     };
-  }, [el, onIntersection, root, rootMargin, threshold]);
+  });
 
-  return <div ref={el} {...restProps} />;
+  return <div ref={el} {...rest} />;
 };

@@ -1,7 +1,7 @@
 import { codecovVitePlugin as codecov } from "@codecov/vite-plugin";
 import nitrogql from "@nitrogql/rollup-plugin";
+import solid from "@solidjs/vite-plugin";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
-import react from "@vitejs/plugin-react";
 import wywInJS from "@wyw-in-js/vite";
 import unocss from "unocss/vite";
 import dts from "unplugin-dts/vite";
@@ -12,7 +12,7 @@ const isStorybook = process.argv[1]?.includes("storybook");
 export default defineConfig(({ command }) => ({
   plugins: [
     tanstackRouter(),
-    react(),
+    solid(),
     unocss(),
     wywInJS({
       include: ["**/*.{ts,tsx}"],
@@ -21,7 +21,6 @@ export default defineConfig(({ command }) => ({
         `${title === "className" ? name : title}__${hash}`,
       importOverrides: {
         "@emotion/hash": { unknown: "allow" },
-        react: { unknown: "allow" },
       },
     }),
     nitrogql({ include: ["**/*.graphql"] }),

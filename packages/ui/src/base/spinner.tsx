@@ -1,13 +1,15 @@
-import { cx, keyframes, style } from "asarina";
+import type { JSX } from "@solidjs/web";
+import { keyframes, style } from "asarina";
+import type { Component } from "solid-js";
 
 const spin = /* #__PURE__ */ keyframes({ to: { transform: "rotate(360deg)" } });
 
-export const Spinner: React.FC<{
-  className?: string;
-}> = ({ className }) => {
+export const Spinner: Component<{
+  class?: JSX.ClassValue;
+}> = props => {
   return (
     <div
-      className={cx(
+      class={[
         style({
           width: "var(--size)",
           height: "var(--size)",
@@ -16,8 +18,8 @@ export const Spinner: React.FC<{
           borderRadius: "50%",
           animation: `${spin} 1s ease-in-out infinite`,
         }),
-        className,
-      )}
+        props.class,
+      ]}
     />
   );
 };

@@ -1,13 +1,15 @@
-import { cx } from "asarina";
+import type { ComponentProps, JSX } from "@solidjs/web";
+import { type Component, omit } from "solid-js";
+import type { Omit } from "../types";
 import { base, reset } from "./base";
 
 // prettier-ignore
 type OmitPropNames = (
   // overridden
-  | "autoComplete"
-  | "autoCapitalize"
-  | "autoCorrect"
-  | "spellCheck"
+  | "autocomplete"
+  | "autocapitalize"
+  | "autocorrect"
+  | "spellcheck"
   // numeric
   | "min"
   | "max"
@@ -25,48 +27,48 @@ type OmitPropNames = (
   | "width"
   | "height"
   // type="image", type="submit"
-  | "formAction"
-  | "formEncType"
-  | "formMethod"
-  | "formNoValidate"
-  | "formTarget"
+  | "formaction"
+  | "formenctype"
+  | "formmethod"
+  | "formnovalidate"
+  | "formtarget"
 );
 
-export interface TextInputProps
-  extends Omit<React.ComponentProps<"input">, OmitPropNames> {
+export interface TextInputProps extends Omit<
+  ComponentProps<"input">,
+  OmitPropNames
+> {
   type?: "text" | "search" | "password" | "url" | "email" | "tel";
   unstyled?: boolean;
   value?: string;
   defaultValue?: string;
+  onInput?: JSX.InputEventHandler<HTMLInputElement, InputEvent>;
   onValueChange?: (value: string) => void;
   /** @deprecated */
   maxLength?: number;
 }
 
-export const TextInput: React.FC<TextInputProps> = ({
-  unstyled,
-  onChange,
-  onValueChange,
-  className,
-  ...restProps
-}) => {
-  const handleChange =
-    (onChange ?? onValueChange) &&
-    ((e: React.ChangeEvent<HTMLInputElement>) => {
-      onChange?.(e);
-      onValueChange?.(e.target.value);
-    });
+export const TextInput: Component<TextInputProps> = props => {
+  const rest = omit(props, "unstyled", "onInput", "onValueChange", "class");
+
+  const onInput: JSX.InputEventHandler<
+    HTMLInputElement,
+    InputEvent
+  > = event => {
+    props.onInput?.(event);
+    props.onValueChange?.(event.target.value);
+  };
 
   return (
     <input
-      onChange={handleChange}
+      onInput={onInput}
       type="text"
-      className={cx(reset, !unstyled && base, className)}
-      {...restProps}
-      autoComplete="off"
-      autoCapitalize="off"
-      autoCorrect="off"
-      spellCheck="false"
+      class={[reset, !props.unstyled && base, props.class]}
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      {...rest}
     />
   );
 };

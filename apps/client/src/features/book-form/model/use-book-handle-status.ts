@@ -1,5 +1,5 @@
-import { startTransition, useActionState, useState } from "react";
-import { fetchBookByHandle } from "~/entities/book";
+import { createMemo, createSignal, isPending } from "solid-js";
+import { fetchBookByHandle } from "#/entities/book";
 import { isValidBookHandle, normalizeBookHandle } from "./validation";
 
 export type BookHandleStatus =
@@ -7,30 +7,24 @@ export type BookHandleStatus =
 
 export const useBookHandleStatus = (
   initial: string | null,
-): [string, BookHandleStatus | null, (x: string) => void] => {
-  const [handle, setHandle] = useState<string>(initial ?? "");
+): [
+  handle: () => string,
+  status: () => BookHandleStatus | null,
+  update: (handle: string) => void,
+] => {
+  const [handle, setHandle] = createSignal<string>(initial ?? "");
 
-  const [state, dispatch, isPending] = useActionState<
-    Exclude<BookHandleStatus, "loading"> | null,
-    string
-  >(async (_, handle) => {
-    if (handle === "") return null;
-    if (!isValidBookHandle(handle)) return "invalid";
-    const normalizedHandle = normalizeBookHandle(handle);
+  const status = createMemo<BookHandleStatus | null>(async () => {
+    if (handle() === "") return null;
+    if (!isValidBookHandle(handle())) return "invalid";
+    const normalizedHandle = normalizeBookHandle(handle());
     if (normalizedHandle === "") return null;
     if (normalizedHandle === initial) return "no-change";
     const result = await fetchBookByHandle(normalizedHandle);
     return result.mapOr("unknown", book =>
       book == null ? "available" : "unavailable",
     );
-  }, "no-change");
+  });
 
-  const update = (handle: string): void => {
-    setHandle(handle);
-    startTransition(() => {
-      dispatch(handle);
-    });
-  };
-
-  return [handle, isPending ? "loading" : state, update];
+  return [handle, () => (isPending(status) ? "loading" : status()), setHandle];
 };

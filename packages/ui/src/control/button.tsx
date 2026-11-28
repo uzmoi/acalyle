@@ -1,22 +1,22 @@
-import { cx, style } from "asarina";
+import type { ComponentProps } from "@solidjs/web";
+import { style } from "asarina";
+import { type Component, omit } from "solid-js";
 import { theme } from "../theme";
 import { base, reset } from "./base";
 
-export interface ButtonProps extends React.ComponentProps<"button"> {
+export interface ButtonProps extends ComponentProps<"button"> {
   unstyled?: boolean;
 }
 
-export const Button: React.FC<ButtonProps> = ({
-  unstyled,
-  className,
-  ...restProps
-}) => {
+export const Button: Component<ButtonProps> = props => {
+  const rest = omit(props, "unstyled", "class");
+
   return (
     <button
       type="button"
-      className={cx(
+      class={[
         reset,
-        !unstyled && base,
+        !props.unstyled && base,
         style({
           fontWeight: "bold",
           cursor: "pointer",
@@ -37,9 +37,9 @@ export const Button: React.FC<ButtonProps> = ({
             cursor: "not-allowed",
           },
         }),
-        className,
-      )}
-      {...restProps}
+        props.class,
+      ]}
+      {...rest}
     />
   );
 };

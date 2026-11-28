@@ -1,12 +1,13 @@
-import { useNavigate } from "@tanstack/react-router";
-import { cx, style } from "asarina";
-import { BiLeftArrowAlt } from "react-icons/bi";
+import { Undo2Icon } from "@lucide/solid";
+import { useNavigate } from "@tanstack/solid-router";
+import { style } from "asarina";
+import type { Component } from "solid-js";
 import { Link } from "#/shared/ui";
 import type { BookRef } from "#/entities/book";
 import { tth } from "#/entities/theme";
 import { CreateBookForm } from "./form";
 
-export const NewBookPage: React.FC = () => {
+export const NewBookPage: Component = () => {
   const navigate = useNavigate();
 
   const onCreatedBook = async (bookRef: BookRef): Promise<void> => {
@@ -17,19 +18,19 @@ export const NewBookPage: React.FC = () => {
   };
 
   return (
-    <div className=":uno: mx-auto w-screen-md px-8 py-4">
+    <div class=":uno: mx-auto w-screen-md px-8 py-4">
       <Link
         to="/books"
-        className=":uno: text-sm decoration-none transition-colors hover:text-indigo"
+        class=":uno: text-sm decoration-none transition-colors hover:text-indigo"
       >
-        <BiLeftArrowAlt />
-        <span className=":uno: ml-1 align-bottom">Return to books</span>
+        <Undo2Icon />
+        <span class=":uno: ml-1 align-bottom">Return to books</span>
       </Link>
       <hr
-        className={cx(
+        class={[
           ":uno: mb-3 mt-1 border-none",
           style({ borderTop: tth("1px solid $ui-border") }),
-        )}
+        ]}
       />
       <CreateBookForm onCreatedBook={onCreatedBook} />
     </div>
