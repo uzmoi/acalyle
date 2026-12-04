@@ -1,9 +1,10 @@
 import { noop } from "es-toolkit";
+import { createMemo } from "solid-js";
 import { mocked } from "storybook/test";
-import { createRandomBook, dummyBook } from "#entities/book/dev";
-import type { NoteId } from "#entities/note";
-import { createRandomNote } from "#entities/note/dev";
-import preview from "~/../.storybook/preview";
+import preview from "#.storybook/preview";
+import { createRandomBook, dummyBook } from "#/entities/book/dev";
+import type { NoteId } from "#/entities/note";
+import { createRandomNote } from "#/entities/note/dev";
 import { NotePage } from "./page";
 
 const meta = preview.meta({
@@ -11,13 +12,16 @@ const meta = preview.meta({
   component: NotePage,
   parameters: { layout: "fullscreen" },
   async beforeEach() {
-    const { useNote } = await import("#entities/note");
+    const { useNote } = await import("#/entities/note");
     const note = createRandomNote();
     mocked(useNote).mockImplementation(id => {
-      // oxlint-disable-next-line typescript/only-throw-error
-      if (id === "id-loading") throw new Promise(noop);
-      if (id === "id-error") throw new Error("mock");
-      return note;
+      if (id() === "id-loading") {
+        return createMemo(() => new Promise(noop));
+      }
+      if (id() === "id-error") {
+        throw new Error("mock");
+      }
+      return () => note;
     });
   },
 });

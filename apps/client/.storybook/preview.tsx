@@ -1,7 +1,7 @@
 import "@acalyle/ui/dist/style.css";
 import "virtual:uno.css";
 
-import { definePreview } from "@storybook/react-vite";
+import { definePreview } from "storybook-solidjs-vite";
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
 import { faker } from "@faker-js/faker";
@@ -12,7 +12,7 @@ import {
   lightBg,
   withTanstackRouter,
   withThemeProvider,
-} from "#app/dev";
+} from "#/app/dev";
 
 sb.mock("../src/entities/note/model/hook.ts", { spy: true });
 

@@ -1,5 +1,5 @@
 import { type Theme, createTheme } from "@acalyle/ui";
-import type { Preview } from "@storybook/react-vite";
+import type { Preview } from "storybook-solidjs-vite";
 import { style } from "asarina";
 import type { FlowComponent } from "solid-js";
 import {
