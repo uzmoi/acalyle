@@ -1,3 +1,4 @@
+export { withLucideProvider } from "./lucide";
 /** @public */
 export { withTanstackRouter } from "./sb-router";
 /** @public */

@@ -1,4 +1,5 @@
 import { type Theme, createTheme } from "@acalyle/ui";
+import { LucideProvider } from "@lucide/solid";
 import { RouterProvider } from "@tanstack/solid-router";
 import { style } from "asarina";
 import type { Component } from "solid-js";
@@ -29,8 +30,10 @@ export const App: Component = () => {
       ]}
       style={themeStyle}
     >
-      <RouterProvider router={router} />
-      <QuickModalContainer />
+      <LucideProvider size={16}>
+        <RouterProvider router={router} />
+        <QuickModalContainer />
+      </LucideProvider>
     </div>
   );
 };

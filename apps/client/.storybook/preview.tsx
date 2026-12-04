@@ -10,6 +10,7 @@ import { xxHash32 } from "js-xxhash";
 import {
   darkBg,
   lightBg,
+  withLucideProvider,
   withTanstackRouter,
   withThemeProvider,
 } from "#/app/dev";
@@ -35,7 +36,7 @@ const preview = definePreview({
   initialGlobals: {
     backgrounds: { value: "dark" },
   },
-  decorators: [withTanstackRouter, withThemeProvider],
+  decorators: [withTanstackRouter, withThemeProvider, withLucideProvider],
   render(args, { component, loaded }) {
     const Component = component!;
     return <Component {...args} {...loaded.args} />;
