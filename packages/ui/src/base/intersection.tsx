@@ -9,7 +9,6 @@ export interface IntersectionProps
 export const Intersection: Component<IntersectionProps> = props => {
   const rest = omit(props, "onIntersection", "root", "rootMargin", "threshold");
 
-  // oxlint-disable-next-line no-unassigned-vars
   let el!: HTMLDivElement;
 
   onSettled(() => {

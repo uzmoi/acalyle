@@ -8,7 +8,6 @@ import {
   useBookHandleStatus,
 } from "#/features/book-form";
 import { confirm } from "#/features/modal";
-import { submit } from "#/shared/utils";
 import { changeBookHandle } from "../model";
 
 export const BookHandleForm: Component<{
@@ -20,20 +19,25 @@ export const BookHandleForm: Component<{
     untrack(() => props.currentHandle),
   );
 
-  const action = async (): Promise<void> => {
+  const onSubmit = (event: SubmitEvent): void => {
+    event.preventDefault();
     const normalizedHandle = normalizeBookHandle(handle());
-    const action = handle() === "" ? "削除" : `「${normalizedHandle}」に変更`;
-    if (await confirm(`book handleを${action}しますわ。よろしくて？`)) {
-      await changeBookHandle(props.bookId, normalizedHandle || null);
-      void navigate({
-        to: "/books/$bookRef/settings",
-        params: { bookRef: normalizedHandle || bookRefFromId(props.bookId) },
-      });
-    }
+    const message = `book handleを${handle() === "" ? "削除" : `「${normalizedHandle}」に変更`}しますわ。よろしくて？`;
+    void confirm(message).then(async ok => {
+      if (ok) {
+        await changeBookHandle(props.bookId, normalizedHandle || null);
+        void navigate({
+          to: "/books/$bookRef/settings",
+          params: {
+            bookRef: normalizedHandle || bookRefFromId(props.bookId),
+          },
+        });
+      }
+    });
   };
 
   return (
-    <form onSubmit={submit(action)} class=":uno: flex items-end gap-4">
+    <form onSubmit={onSubmit} class=":uno: flex items-end gap-4">
       <HandleField value={handle()} status={status()} onChange={setHandle} />
       <Button
         type="submit"

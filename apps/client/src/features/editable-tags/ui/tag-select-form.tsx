@@ -27,7 +27,9 @@ export const TagSelectForm: Component<{
           ref={focus}
           id={id}
           value={query()}
-          onValueChange={setQuery}
+          onValueChange={query => {
+            setQuery(query);
+          }}
           class=":uno: mt-1"
         />
       </div>

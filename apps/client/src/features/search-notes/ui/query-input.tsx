@@ -8,7 +8,6 @@ export const QueryInput: Component<{
   query: string;
   setQuery: (query: string) => void;
 }> = props => {
-  // oxlint-disable-next-line no-unassigned-vars
   let ref!: HTMLDivElement;
 
   onSettled(() => {

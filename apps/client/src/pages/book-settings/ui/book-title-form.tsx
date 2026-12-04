@@ -2,7 +2,6 @@ import { Button } from "@acalyle/ui";
 import { type Component, createSignal } from "solid-js";
 import type { BookId } from "#/entities/book";
 import { TitleField } from "#/features/book-form";
-import { submit } from "#/shared/utils";
 import { changeBookTitle } from "../model";
 
 export const BookTitleForm: Component<{
@@ -11,12 +10,13 @@ export const BookTitleForm: Component<{
 }> = props => {
   const [title, setTitle] = createSignal(() => props.currentTitle);
 
-  const action = async (): Promise<void> => {
-    await changeBookTitle(props.bookId, title());
+  const onSubmit = (event: SubmitEvent): void => {
+    event.preventDefault();
+    void changeBookTitle(props.bookId, title());
   };
 
   return (
-    <form onSubmit={submit(action)} class=":uno: flex items-end gap-4">
+    <form onSubmit={onSubmit} class=":uno: flex items-end gap-4">
       <TitleField
         value={title()}
         onChange={title => {

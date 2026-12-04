@@ -14,7 +14,7 @@ export const useBookHandleStatus = (
 ] => {
   const [handle, setHandle] = createSignal<string>(initial ?? "");
 
-  const status = createMemo<BookHandleStatus | null>(async () => {
+  const asyncStatus = createMemo<BookHandleStatus | null>(async () => {
     if (handle() === "") return null;
     if (!isValidBookHandle(handle())) return "invalid";
     const normalizedHandle = normalizeBookHandle(handle());
@@ -26,5 +26,14 @@ export const useBookHandleStatus = (
     );
   });
 
-  return [handle, () => (isPending(status) ? "loading" : status()), setHandle];
+  const status = (): BookHandleStatus | null =>
+    isPending(asyncStatus) ? "loading" : asyncStatus();
+
+  return [
+    handle,
+    status,
+    handle => {
+      setHandle(handle);
+    },
+  ];
 };

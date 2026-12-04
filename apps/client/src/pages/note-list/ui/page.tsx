@@ -16,7 +16,13 @@ export const NoteListPage: Component<{
     <main class=":uno: mx-auto max-w-screen-xl px-8 py-4">
       <BookPagesHeader book={props.book} />
       <div class=":uno: my-4">
-        <SearchBox bookId={props.book.id} query={query()} setQuery={setQuery} />
+        <SearchBox
+          bookId={props.book.id}
+          query={query()}
+          setQuery={query => {
+            setQuery(query);
+          }}
+        />
         <NoteCreateButton book={props.book} />
       </div>
       <NoteWarpList book={props.book} query={`-@relate:* ${deferredQuery()}`} />

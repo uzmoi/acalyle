@@ -10,7 +10,7 @@ export const NoteTemplateSelectList: Component<{
   bookId: BookId;
   onSelectTemplate?: (templateName: string) => Promise<void>;
 }> = props => {
-  const templates = useTemplates(props.bookId);
+  const templates = useTemplates(() => props.bookId);
 
   const onSelectTemplate: JSX.EventHandler<
     HTMLButtonElement,
@@ -24,11 +24,11 @@ export const NoteTemplateSelectList: Component<{
   return (
     <div>
       <p class=":uno: cursor-default p-2 text-3">
-        {templates.length === 0 ?
+        {templates().length === 0 ?
           "No note template."
         : "Create note from template."}
       </p>
-      <For each={templates}>
+      <For each={templates()}>
         {templateName => (
           <Button
             unstyled

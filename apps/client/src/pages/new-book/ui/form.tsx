@@ -9,7 +9,6 @@ import {
   normalizeBookHandle,
   useBookHandleStatus,
 } from "#/features/book-form";
-import { submit } from "#/shared/utils";
 import { createBook } from "../model";
 
 export const CreateBookForm: Component<{
@@ -21,19 +20,21 @@ export const CreateBookForm: Component<{
   // oxlint-disable-next-line typescript/no-misused-spread
   const descriptionLength = (): number => [...description()].length; // code points length
 
-  const action = async (): Promise<void> => {
-    const bookRef = await createBook(
+  const onSubmit = (event: SubmitEvent): void => {
+    event.preventDefault();
+    void createBook(
       normalizeBookHandle(handle()) || null,
       title(),
       description(),
-    );
-    if (bookRef.ok) {
-      await props.onCreatedBook(bookRef.value);
-    }
+    ).then(bookRef => {
+      if (bookRef.ok) {
+        void props.onCreatedBook(bookRef.value);
+      }
+    });
   };
 
   return (
-    <form onSubmit={submit(action)}>
+    <form onSubmit={onSubmit}>
       <h1 class=":uno: text-xl">Create a new book</h1>
       <div class=":uno: my-4 flex flex-col gap-4">
         <TitleField

@@ -15,7 +15,6 @@ export interface TextAreaProps extends ComponentProps<"textarea"> {
 export const TextArea: Component<TextAreaProps> = props => {
   const rest = omit(props, "unstyled", "onChange", "onValueChange", "class");
 
-  // oxlint-disable-next-line no-unassigned-vars
   let dummyEl!: HTMLDivElement;
 
   const onChange: JSX.ChangeEventHandler<

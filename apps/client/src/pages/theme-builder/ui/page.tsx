@@ -1,5 +1,5 @@
 import { Button, Select, Spacer } from "@acalyle/ui";
-import { type Component, createSignal } from "solid-js";
+import { type Component, For, createSignal } from "solid-js";
 import { useWebStorage } from "#/shared/web-storage";
 import { Link } from "#/shared/ui";
 import { THEME_TOKEN_KEYS, createThemeDefinitionStyle } from "#/entities/theme";
@@ -50,15 +50,17 @@ export const ThemeBuilderPage: Component = () => {
               Reset
             </Button>
           </div>
-          {THEME_TOKEN_KEYS.map(key => (
-            <ThemeTokenRow
-              tokenKey={key}
-              theme={currentTheme()}
-              onChange={color => {
-                setTheme(theme => ({ ...theme, [key]: color }));
-              }}
-            />
-          ))}
+          <For each={THEME_TOKEN_KEYS}>
+            {key => (
+              <ThemeTokenRow
+                tokenKey={key}
+                theme={currentTheme()}
+                onChange={color => {
+                  setTheme(theme => ({ ...theme, [key]: color }));
+                }}
+              />
+            )}
+          </For>
         </div>
         <div class=":uno: min-w-md flex-1 flex flex-col gap-2">
           <div class=":uno: flex gap-4 items-center">
@@ -69,9 +71,9 @@ export const ThemeBuilderPage: Component = () => {
                 setPreviewPage(page as PreviewPage);
               }}
             >
-              {PREVIEW_PAGES.map(page => (
-                <Select.Option value={page}>{page}</Select.Option>
-              ))}
+              <For each={PREVIEW_PAGES}>
+                {page => <Select.Option value={page}>{page}</Select.Option>}
+              </For>
             </Select>
           </div>
           <div

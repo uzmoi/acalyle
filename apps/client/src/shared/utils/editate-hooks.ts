@@ -3,7 +3,7 @@ import {
   type PlainEditorOptions,
   createPlainEditor,
 } from "editate";
-import { createEffect } from "solid-js";
+import { type Omit, createEffect, onSettled, untrack } from "solid-js";
 
 type PlainDoc = {
   children: {
@@ -12,24 +12,30 @@ type PlainDoc = {
 };
 
 export const useEditatePlainEditor = <T extends HTMLElement>(
-  options: PlainEditorOptions,
-): readonly [React.RefCallback<T | null>, Editor<PlainDoc>] => {
-  const editor = createPlainEditor(options);
+  options: Omit<PlainEditorOptions, ["readonly"]> & {
+    readonly?: () => boolean;
+  },
+): readonly [(el: T) => void, Editor<PlainDoc>] => {
+  const readonly = (): boolean => !!options.readonly?.();
 
-  const ref: React.RefCallback<T> = editorEl => {
-    if (editorEl == null) return;
+  const editor = createPlainEditor({
+    ...(options as Omit<PlainEditorOptions, ["readonly"]>),
+    readonly: untrack(readonly),
+  });
 
-    return editor.input(editorEl);
+  let editorEl: T;
+
+  const ref = (el: T): void => {
+    editorEl = el;
   };
 
-  createEffect(
-    () => !!options.readonly,
-    readonly => {
-      if (readonly !== editor.readonly) {
-        editor.readonly = readonly;
-      }
-    },
-  );
+  onSettled(() => editor.input(editorEl));
+
+  createEffect(readonly, readonly => {
+    if (readonly !== editor.readonly) {
+      editor.readonly = readonly;
+    }
+  });
 
   return [ref, editor];
 };

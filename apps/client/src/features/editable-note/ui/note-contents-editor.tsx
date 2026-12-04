@@ -6,13 +6,13 @@ export const NoteContentsEditor: Component<{
   onChange?: (contents: string) => void;
   readonly?: boolean;
 }> = props => {
-  const [contents, setContents] = createSignal(
-    untrack(() => props.initialValue),
-  );
+  const initialValue = untrack(() => props.initialValue);
+
+  const [contents, setContents] = createSignal(initialValue);
 
   const [editorEl] = useEditatePlainEditor<HTMLDivElement>({
-    text: props.initialValue,
-    readonly: !!props.readonly,
+    text: initialValue,
+    readonly: () => !!props.readonly,
     onChange: contents => {
       setContents(contents);
       props.onChange?.(contents);
