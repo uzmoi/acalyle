@@ -24,6 +24,7 @@ icns
 iframe
 iife
 Importability
+innerhtml
 lefthook
 lightgray
 markuplint
