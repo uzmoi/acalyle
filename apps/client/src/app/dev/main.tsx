@@ -1,9 +1,6 @@
-import "@acalyle/ui/dist/style.css";
-import "virtual:uno.css";
-
 import { render } from "@solidjs/web";
 import { globalStyle } from "asarina";
-import { App } from "~/app/app";
+import { App } from "..";
 
 globalStyle(":root, body, #app", {
   height: "100%",

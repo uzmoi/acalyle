@@ -42,7 +42,7 @@ export default defineConfig(({ command }) => ({
   },
   build: {
     lib: {
-      entry: "src/index.ts",
+      entry: "src/app/index.ts",
       fileName: "index",
       cssFileName: "style",
       formats: ["es"],
