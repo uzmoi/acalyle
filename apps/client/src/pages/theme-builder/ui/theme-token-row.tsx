@@ -1,7 +1,6 @@
 import { Button, Popover, Select, Spacer, TextInput } from "@acalyle/ui";
 import { LinkIcon, UnlinkIcon } from "@lucide/solid";
 import { style } from "asarina";
-import { HexAlphaColorPicker } from "react-colorful";
 import { type Component, For, Show, createSignal } from "solid-js";
 import {
   type Color,
@@ -66,11 +65,12 @@ export const ThemeTokenRow: Component<{
           aria-label="Color picker"
         />
         <Popover.Content class=":uno: top-[calc(100%+0.25rem)] z-1 p-2">
-          <HexAlphaColorPicker
+          <hex-alpha-color-picker
             color={hexColor()}
-            onChange={newColor => {
+            onColor-Changed={event => {
               // newColor は color prop に有効な hex color を渡す限り hex color
-              props.onChange(newColor as ThemeTokenValue);
+              const newColor = event.detail.value as ThemeTokenValue;
+              props.onChange(newColor);
             }}
           />
           <Spacer size="0.5rem" />
