@@ -48,7 +48,7 @@ export default defineConfig(({ command }) => ({
       formats: ["es"],
     },
     rolldownOptions: {
-      external: [/^react/, /^react-dom/, /^@acalyle\/(?!ui\/dist\/style\.css)/],
+      external: [/^@acalyle\/(?!ui\/dist\/style\.css)/],
     },
   },
   server: {

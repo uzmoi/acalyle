@@ -33,7 +33,7 @@ export default defineConfig(({ command }) => ({
       formats: ["es"],
     },
     rolldownOptions: {
-      external: [/^react/, ...Object.keys(packageJson.dependencies)],
+      external: Object.keys(packageJson.dependencies),
     },
   },
   test: {
