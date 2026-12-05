@@ -1,6 +1,3 @@
-import "@acalyle/ui/dist/style.css";
-import "virtual:uno.css";
-
 import { definePreview } from "storybook-solidjs-vite";
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
@@ -14,6 +11,8 @@ import {
   withTanstackRouter,
   withThemeProvider,
 } from "#/app/dev";
+
+import "~/app/global";
 
 sb.mock("../src/entities/note/model/hook.ts", { spy: true });
 

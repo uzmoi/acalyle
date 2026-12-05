@@ -1,4 +1,3 @@
-import "@acalyle/ui/dist/style.css";
-import "virtual:uno.css";
+import "./global";
 
 export * from "./app";
