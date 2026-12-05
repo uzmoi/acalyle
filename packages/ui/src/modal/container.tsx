@@ -2,17 +2,15 @@ import type { JSX } from "@solidjs/web";
 import { style } from "asarina";
 import { type Element, Show, untrack } from "solid-js";
 import { theme } from "../theme";
-import { useModalContainer } from "./hook";
+import { TRANSITION_DURATION, useModalContainer } from "./hook";
 import type { Modal } from "./modal";
 
 export interface ModalContainerProps<T> {
   modal: Modal<T, unknown>;
-  render: (data: NoInfer<T>) => Element;
+  render: (data: () => NoInfer<T>) => Element;
   class?: JSX.ClassValue;
   onClickBackdrop?: JSX.EventHandler<HTMLDivElement, MouseEvent>;
 }
-
-const TRANSITION_DURATION = 200;
 
 export const ModalContainer = <T,>(
   props: ModalContainerProps<T>,
@@ -51,7 +49,7 @@ export const ModalContainer = <T,>(
       data-testid="modal_backdrop"
       onClick={onClickBackdrop}
     >
-      <Show when={state()}>{state => props.render(state().data)}</Show>
+      <Show when={state()}>{state => props.render(() => state().data)}</Show>
     </div>
   );
 };

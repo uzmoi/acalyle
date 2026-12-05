@@ -28,7 +28,8 @@ export const Popover: Component<PopoverProps> & {
 } = props => {
   const rest = omit(props, "class", "onOpen", "onClose", "children");
 
-  const popoverId = ":popover:id:";
+  // oxlint-disable-next-line no-magic-numbers
+  const popoverId = `popover-${Math.random().toString(32).slice(2)}`;
 
   createEffect(
     () => [props.onOpen, props.onClose],

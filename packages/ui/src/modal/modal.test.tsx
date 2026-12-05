@@ -1,12 +1,12 @@
 import { render, screen } from "@solidjs/testing-library";
 import { type UserEvent, userEvent } from "@testing-library/user-event";
+import { type Element, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { ModalContainer } from "./container";
 import { type Modal, createModal } from "./modal";
-import { type Element, flush } from "solid-js";
 
-const renderModalContent = (data: string | undefined): Element => (
-  <div data-testid="content">{data ?? null}</div>
+const renderModalContent = (data: () => string | undefined): Element => (
+  <div data-testid="content">{data() ?? null}</div>
 );
 
 // oxlint-disable-next-line typescript/no-invalid-void-type typescript/explicit-function-return-type
@@ -14,7 +14,7 @@ const renderModal = (modal: Modal<string | void, unknown>) =>
   render(() => (
     <ModalContainer
       modal={modal}
-      render={data => renderModalContent(data as string | undefined)}
+      render={data => renderModalContent(data as () => string | undefined)}
     />
   ));
 

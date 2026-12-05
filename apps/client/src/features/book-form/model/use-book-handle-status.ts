@@ -14,15 +14,17 @@ export const useBookHandleStatus = (
 ] => {
   const [handle, setHandle] = createSignal<string>(initial ?? "");
 
-  const asyncStatus = createMemo<BookHandleStatus | null>(async () => {
-    if (handle() === "") return null;
-    if (!isValidBookHandle(handle())) return "invalid";
+  const asyncStatus = createMemo<BookHandleStatus | null>(() => {
+    if (handle() !== "" && !isValidBookHandle(handle())) return "invalid";
+
     const normalizedHandle = normalizeBookHandle(handle());
-    if (normalizedHandle === "") return null;
     if (normalizedHandle === initial) return "no-change";
-    const result = await fetchBookByHandle(normalizedHandle);
-    return result.mapOr("unknown", book =>
-      book == null ? "available" : "unavailable",
+    if (normalizedHandle === "") return null;
+
+    return fetchBookByHandle(normalizedHandle).then(result =>
+      result.mapOr("unknown", book =>
+        book == null ? "available" : "unavailable",
+      ),
     );
   });
 

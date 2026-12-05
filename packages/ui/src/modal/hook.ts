@@ -5,6 +5,8 @@ import type { Modal } from "./modal";
 export type State<TData> =
   { type: "open"; data: TData } | { type: "closing"; data: TData } | null;
 
+export const TRANSITION_DURATION = 200;
+
 export const useModalContainer = <TData, TResult>(
   modal: Modal<TData, TResult>,
 ): [() => State<TData>, () => "open" | "closing" | "closed"] => {
@@ -12,10 +14,7 @@ export const useModalContainer = <TData, TResult>(
 
   onSettled(() => {
     return modal.registerContainer({
-      async open(data: TData) {
-        // XXX: なんでかわからんが同期的にsetStateすると無視される場合があり、その対策。
-        await Promise.resolve();
-
+      open(data: TData) {
         setState({ type: "open", data });
       },
       async close() {
@@ -24,8 +23,7 @@ export const useModalContainer = <TData, TResult>(
         await Promise.resolve();
 
         setState(state => state && { type: "closing", data: state.data });
-        // TRANSITION_DURATION
-        await timeout(200);
+        await timeout(TRANSITION_DURATION);
         setState(null);
       },
     });
@@ -39,11 +37,15 @@ export const useModalContainer = <TData, TResult>(
         void modal.close();
       }
     };
+    // oxlint-disable-next-line unicorn/prefer-global-this
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      // oxlint-disable-next-line unicorn/prefer-global-this
       window.removeEventListener("keydown", onKeyDown);
     };
   });
 
-  return [state, () => state()?.type ?? "closed"];
+  const status = (): "open" | "closing" | "closed" => state()?.type ?? "closed";
+
+  return [state, status];
 };
