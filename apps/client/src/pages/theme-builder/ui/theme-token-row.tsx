@@ -90,6 +90,7 @@ export const ThemeTokenRow: Component<{
           <Spacer size="0.5rem" />
           <Select
             class=":uno: font-mono w-[200px]"
+            value=""
             onValueChange={value => {
               // オプションは全て有効なリンク
               props.onChange(value as ThemeTokenValue);
