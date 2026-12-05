@@ -1,51 +1,63 @@
-// oxlint-disable typescript/require-await
-import { act, renderHook } from "@testing-library/react";
+import { renderHook } from "@solidjs/testing-library";
 import { Err, Ok } from "@uzmoi/ut/fp";
+import { flush } from "solid-js";
 import { describe, expect, test, vi } from "vitest";
-import { type Book, fetchBookByHandle } from "~/entities/book";
+import { type Book, fetchBookByHandle } from "#/entities/book";
 import { useBookHandleStatus } from "./use-book-handle-status";
 
-vi.mock(import("~/entities/book"));
+vi.mock(import("#/entities/book"));
 
 describe("useBookHandleStatus", () => {
-  test("no-change", async () => {
-    const { result } = renderHook(useBookHandleStatus);
+  test("no-change", () => {
+    const [, status] = renderHook(useBookHandleStatus, [""]).result;
 
-    expect(result.current[1]).toBe("no-change");
+    expect(status()).toBe("no-change");
+    expect(fetchBookByHandle).not.toHaveBeenCalled();
   });
 
-  test("invalid", async () => {
-    const { result } = renderHook(useBookHandleStatus, {});
+  test("invalid", () => {
+    const [, status, setHandle] = renderHook(useBookHandleStatus).result;
 
-    await act(async () => {
-      result.current[2]("+");
+    flush(() => {
+      setHandle("+");
     });
 
-    expect(result.current[1]).toBe("invalid");
+    expect(status()).toBe("invalid");
+    expect(fetchBookByHandle).not.toHaveBeenCalled();
   });
 
   test("unavailable", async () => {
     vi.mocked(fetchBookByHandle).mockResolvedValue(Ok({} as Book));
 
-    const { result } = renderHook(useBookHandleStatus);
+    const [, status, setHandle] = renderHook(useBookHandleStatus).result;
 
-    await act(async () => {
-      result.current[2]("hoge");
+    flush(() => {
+      setHandle("hoge");
     });
 
-    expect(result.current[1]).toBe("unavailable");
+    expect(status()).toBe("loading");
+
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(status()).toBe("unavailable");
   });
 
   test("available", async () => {
     vi.mocked(fetchBookByHandle).mockResolvedValue(Ok(null));
 
-    const { result } = renderHook(useBookHandleStatus);
+    const [, status, setHandle] = renderHook(useBookHandleStatus).result;
 
-    await act(async () => {
-      result.current[2]("hoge");
+    flush(() => {
+      setHandle("hoge");
     });
 
-    expect(result.current[1]).toBe("available");
+    expect(status()).toBe("loading");
+
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(status()).toBe("available");
   });
 
   test("unknown", async () => {
@@ -53,12 +65,17 @@ describe("useBookHandleStatus", () => {
       Err({ name: "NotFoundError" }),
     );
 
-    const { result } = renderHook(useBookHandleStatus);
+    const [, status, setHandle] = renderHook(useBookHandleStatus).result;
 
-    await act(async () => {
-      result.current[2]("hoge");
+    flush(() => {
+      setHandle("hoge");
     });
 
-    expect(result.current[1]).toBe("unknown");
+    expect(status()).toBe("loading");
+
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(status()).toBe("unknown");
   });
 });

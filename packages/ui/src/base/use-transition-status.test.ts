@@ -1,7 +1,9 @@
-import { act, renderHook } from "@testing-library/react";
+import { renderHook } from "@solidjs/testing-library";
 import { timeout } from "emnorst";
+import { type Setter, createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
+  type TransitionStatus,
   type UseTransitionStatusOptions,
   useTransitionStatus,
 } from "./use-transition-status";
@@ -15,99 +17,132 @@ describe("useTransitionStatus", () => {
   afterEach(() => {
     vi.useRealTimers();
   });
+
   describe("初期値", () => {
     test("show: false, appear: true", () => {
-      const { result } = renderHook(useTransitionStatus, {
-        initialProps: { show: false, appear: true, transition },
-      });
-      expect(result.current).toBe("exited");
+      const { result } = renderHook(useTransitionStatus, [
+        { show: () => false, appear: true, transition },
+      ]);
+
+      expect(result()).toBe("exited");
     });
+
     test("show: false, appear: false", () => {
-      const { result } = renderHook(useTransitionStatus, {
-        initialProps: { show: false, appear: false, transition },
-      });
-      expect(result.current).toBe("exited");
+      const { result } = renderHook(useTransitionStatus, [
+        { show: () => false, appear: false, transition },
+      ]);
+
+      expect(result()).toBe("exited");
     });
+
     test("show: true, appear: true", async () => {
-      const { result } = renderHook(useTransitionStatus, {
-        initialProps: { show: true, appear: true, transition },
-      });
-      expect(result.current).toBe("entering");
+      const { result } = renderHook(useTransitionStatus, [
+        { show: () => true, appear: true, transition },
+      ]);
 
-      await act(() => vi.runAllTimersAsync());
-      expect(result.current).toBe("entered");
+      expect(result()).toBe("entering");
+
+      await flush(() => vi.runAllTimersAsync());
+      expect(result()).toBe("entered");
     });
+
     test("show: true, appear: false", () => {
-      const { result } = renderHook(useTransitionStatus, {
-        initialProps: { show: true, appear: false, transition },
-      });
-      expect(result.current).toBe("entered");
+      const { result } = renderHook(useTransitionStatus, [
+        { show: () => true, appear: false, transition },
+      ]);
+
+      expect(result()).toBe("entered");
     });
   });
+
   describe("enter", () => {
-    test('`enter: false`なら"entering"を挟まずに"entered"に移行', () => {
-      const { result, rerender } = renderHook(useTransitionStatus, {
-        initialProps: { transition } as UseTransitionStatusOptions,
-      });
-      rerender({ enter: false, show: true, transition });
-      expect(result.current).toBe("entered");
-    });
-    test("-> entering -> entered", async () => {
-      const { result, rerender } = renderHook(useTransitionStatus, {
-        initialProps: { transition } as UseTransitionStatusOptions,
-      });
-      rerender({ show: true, transition });
-      expect(result.current).toBe("entering");
+    const useTransitionStatusWrapped = (
+      options?: Partial<UseTransitionStatusOptions>,
+    ): readonly [Setter<boolean>, () => TransitionStatus] => {
+      const [show, setShow] = createSignal(false);
+      const status = useTransitionStatus({ show, transition, ...options });
+      return [setShow, status] as const;
+    };
 
-      await act(() => vi.runAllTimersAsync());
-      expect(result.current).toBe("entered");
+    test('`enter: false`なら"entering"を挟まずに"entered"に移行', () => {
+      const {
+        result: [setShow, status],
+      } = renderHook(useTransitionStatusWrapped, [{ enter: false }]);
+
+      flush(() => setShow(true));
+
+      expect(status()).toBe("entered");
     });
+
+    test("-> entering -> entered", async () => {
+      const {
+        result: [setShow, status],
+      } = renderHook(useTransitionStatusWrapped, []);
+
+      flush(() => setShow(true));
+      expect(status()).toBe("entering");
+
+      await flush(() => vi.runAllTimersAsync());
+      expect(status()).toBe("entered");
+    });
+
     test("中断", () => {
-      const { result, rerender } = renderHook(useTransitionStatus, {
-        initialProps: { transition } as UseTransitionStatusOptions,
-      });
-      rerender({ show: true, transition });
-      rerender({ show: false, transition });
-      expect(result.current).toBe("exited");
+      const {
+        result: [setShow, status],
+      } = renderHook(useTransitionStatusWrapped, []);
+
+      flush(() => setShow(true));
+      flush(() => setShow(false));
+
+      expect(status()).toBe("exited");
     });
   });
-  describe("exit", () => {
-    test('`exit: false`なら"exiting"を挟まずに"exited"に移行', () => {
-      const { result, rerender } = renderHook(useTransitionStatus, {
-        initialProps: {
-          appear: false,
-          show: true,
-          transition,
-        } as UseTransitionStatusOptions,
-      });
-      rerender({ exit: false, show: false, transition });
-      expect(result.current).toBe("exited");
-    });
-    test("-> exiting -> exited", async () => {
-      const { result, rerender } = renderHook(useTransitionStatus, {
-        initialProps: {
-          appear: false,
-          show: true,
-          transition,
-        } as UseTransitionStatusOptions,
-      });
-      rerender({ show: false, transition });
-      expect(result.current).toBe("exiting");
 
-      await act(() => vi.runAllTimersAsync());
-      expect(result.current).toBe("exited");
-    });
-    test("中断", () => {
-      const { result, rerender } = renderHook(useTransitionStatus, {
-        initialProps: {
-          appear: false,
-          show: true,
-          transition,
-        } as UseTransitionStatusOptions,
+  describe("exit", () => {
+    const useTransitionStatusWrapped = (
+      options?: Partial<UseTransitionStatusOptions>,
+    ): readonly [Setter<boolean>, () => TransitionStatus] => {
+      const [show, setShow] = createSignal(true);
+      const status = useTransitionStatus({
+        appear: false,
+        show,
+        transition,
+        ...options,
       });
-      rerender({ show: false, transition });
-      rerender({ show: true, transition });
-      expect(result.current).toBe("entered");
+      return [setShow, status] as const;
+    };
+
+    test('`exit: false`なら"exiting"を挟まずに"exited"に移行', () => {
+      const {
+        result: [setShow, status],
+      } = renderHook(useTransitionStatusWrapped, [{ exit: false }]);
+
+      flush(() => setShow(false));
+
+      expect(status()).toBe("exited");
+    });
+
+    test("-> exiting -> exited", async () => {
+      const {
+        result: [setShow, status],
+      } = renderHook(useTransitionStatusWrapped, []);
+
+      flush(() => setShow(false));
+      expect(status()).toBe("exiting");
+
+      await flush(() => vi.runAllTimersAsync());
+      expect(status()).toBe("exited");
+    });
+
+    test("中断", () => {
+      const {
+        result: [setShow, status],
+      } = renderHook(useTransitionStatusWrapped, []);
+
+      flush(() => setShow(false));
+      flush(() => setShow(true));
+
+      expect(status()).toBe("entered");
     });
   });
 });

@@ -1,30 +1,24 @@
-import {
-  act,
-  render,
-  screen,
-  within,
-  type RenderResult,
-} from "@testing-library/react";
+import { render, screen, within } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
+import { flush } from "solid-js";
 import { describe, expect, test, vi } from "vitest";
 import {
-  closePopover,
   Popover,
   type PopoverContentProps,
   type PopoverProps,
+  closePopover,
 } from ".";
 
-const renderPopover = (
-  props: PopoverProps & PopoverContentProps = {},
-): RenderResult =>
-  render(
+// oxlint-disable-next-line typescript/explicit-function-return-type
+const renderPopover = (props: PopoverProps & PopoverContentProps = {}) =>
+  render(() => (
     <Popover onOpen={props.onOpen} onClose={props.onClose}>
-      <Popover.Button aria-haspopup>open</Popover.Button>
+      <Popover.Button aria-haspopup="true">open</Popover.Button>
       <Popover.Content closeOnClick={props.closeOnClick}>
         content
       </Popover.Content>
-    </Popover>,
-  );
+    </Popover>
+  ));
 
 describe("開閉動作", () => {
   test("開く", async () => {
@@ -48,7 +42,7 @@ describe("開閉動作", () => {
     await user.click(button);
 
     // Act
-    act(() => {
+    flush(() => {
       closePopover();
     });
 
@@ -148,8 +142,8 @@ describe("開閉動作", () => {
 
 describe("onOpen, onClose", () => {
   test("onOpen, onClose", async () => {
-    const onOpen = vi.fn();
-    const onClose = vi.fn();
+    const onOpen = vi.fn<() => void>();
+    const onClose = vi.fn<() => void>();
     renderPopover({ onOpen, onClose });
     const user = userEvent.setup();
     const button = screen.getByRole("button");
@@ -162,10 +156,10 @@ describe("onOpen, onClose", () => {
   });
 
   test("Popover が複数あるとき", async () => {
-    const onOpen1 = vi.fn();
-    const onClose1 = vi.fn();
-    const onOpen2 = vi.fn();
-    const onClose2 = vi.fn();
+    const onOpen1 = vi.fn<() => void>();
+    const onClose1 = vi.fn<() => void>();
+    const onOpen2 = vi.fn<() => void>();
+    const onClose2 = vi.fn<() => void>();
     renderPopover({ onOpen: onOpen1, onClose: onClose1 });
     renderPopover({ onOpen: onOpen2, onClose: onClose2 });
     const user = userEvent.setup();

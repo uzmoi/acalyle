@@ -59,6 +59,7 @@
     "@nitrogql/cli": "^1.7.2",
     "@nitrogql/esbuild-register": "^1.7.2",
     "@nitrogql/rollup-plugin": "^1.7.2",
+    "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "^3.0.1",
     "@storybook/addon-a11y": "10.5.10",
     "@storybook/addon-docs": "10.5.10",

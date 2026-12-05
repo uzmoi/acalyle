@@ -1,15 +1,22 @@
-import { act, render, screen, type RenderResult } from "@testing-library/react";
-import { userEvent, type UserEvent } from "@testing-library/user-event";
+import { render, screen } from "@solidjs/testing-library";
+import { type UserEvent, userEvent } from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { ModalContainer } from "./container";
 import { type Modal, createModal } from "./modal";
+import { type Element, flush } from "solid-js";
 
-const renderModalContent = (data: string | void): React.ReactElement => (
+const renderModalContent = (data: string | undefined): Element => (
   <div data-testid="content">{data ?? null}</div>
 );
 
-const renderModal = (modal: Modal<string | void, unknown>): RenderResult =>
-  render(<ModalContainer modal={modal} render={renderModalContent} />);
+// oxlint-disable-next-line typescript/no-invalid-void-type typescript/explicit-function-return-type
+const renderModal = (modal: Modal<string | void, unknown>) =>
+  render(() => (
+    <ModalContainer
+      modal={modal}
+      render={data => renderModalContent(data as string | undefined)}
+    />
+  ));
 
 const getModalStatus = (): string | undefined => {
   const backdropEl = screen.getByTestId("modal_backdrop");
@@ -26,13 +33,13 @@ describe("modal.open, modal.close", () => {
     vi.restoreAllMocks();
   });
 
-  test("開く", async () => {
+  test("開く", () => {
     // Arrange
     const modal = createModal();
     renderModal(modal);
 
     // Act
-    await act(async () => {
+    flush(() => {
       void modal.open();
     });
 
@@ -46,22 +53,25 @@ describe("modal.open, modal.close", () => {
     const modal = createModal("default");
     renderModal(modal);
     const open = vi.spyOn(modal, "open");
-    await act(async () => {
+    flush(() => {
       void modal.open();
     });
 
     // Act
     let closing!: Promise<void>;
-    await act(async () => {
+    flush(() => {
       closing = modal.close();
     });
+
+    await Promise.resolve();
+    flush();
 
     // Assert
     expect(open).toHaveResolvedWith("default");
 
     expect(getModalStatus()).toBe("closing");
 
-    await act(() => vi.runAllTimersAsync());
+    await flush(() => vi.runAllTimersAsync());
     await closing;
 
     expect(getModalStatus()).toBe("closed");
@@ -70,12 +80,12 @@ describe("modal.open, modal.close", () => {
 });
 
 describe("ユーザー操作", () => {
-  const setup = async (): Promise<{ user: UserEvent; modal: Modal }> => {
+  const setup = (): { user: UserEvent; modal: Modal } => {
     const user = userEvent.setup();
 
     const modal = createModal();
     renderModal(modal);
-    await act(async () => {
+    flush(() => {
       void modal.open();
     });
 
@@ -84,7 +94,7 @@ describe("ユーザー操作", () => {
 
   test("Escape を押すと閉じる", async () => {
     // Arrange
-    const { user } = await setup();
+    const { user } = setup();
 
     // Act
     await user.keyboard("[Escape]");
@@ -95,7 +105,7 @@ describe("ユーザー操作", () => {
 
   test("modal_backdrop をクリックすると閉じる", async () => {
     // Arrange
-    const { user } = await setup();
+    const { user } = setup();
 
     // Act
     await user.click(screen.getByTestId("modal_backdrop"));
@@ -106,7 +116,7 @@ describe("ユーザー操作", () => {
 
   test("modal_backdrop の子をクリックしても閉じない", async () => {
     // Arrange
-    const { user } = await setup();
+    const { user } = setup();
 
     // Act
     await user.click(screen.getByTestId("content"));
@@ -132,7 +142,7 @@ describe("連続", () => {
     renderModal(modal);
 
     // Act
-    await act(async () => {
+    flush(() => {
       void modal.open("first");
       void modal.open("second");
     });
@@ -141,13 +151,13 @@ describe("連続", () => {
     expect(getModalStatus()).toBe("open");
     expect(screen.getByTestId("content")).toHaveTextContent("first");
 
-    await act(async () => {
+    flush(() => {
       void modal.close();
     });
 
     expect(getModalStatus()).toBe("open");
     expect(screen.getByTestId("content")).toHaveTextContent("second");
-    await act(() => vi.runAllTimersAsync());
+    await flush(() => vi.runAllTimersAsync());
     expect(getModalStatus()).toBe("open");
   });
 
@@ -155,12 +165,12 @@ describe("連続", () => {
     // Arrange
     const modal = createModal<string>();
     renderModal(modal);
-    await act(async () => {
+    flush(() => {
       void modal.open("first");
     });
 
     // Act
-    await act(async () => {
+    await flush(async () => {
       void modal.close();
       void modal.open("second");
       void modal.close();
@@ -178,15 +188,18 @@ describe("連続", () => {
     renderModal(modal);
 
     // Act
-    await act(async () => {
+    flush(() => {
       void modal.open();
       void modal.close();
     });
 
+    await Promise.resolve();
+    flush();
+
     // Assert
     expect(open).toHaveResolvedWith("default");
     expect(getModalStatus()).toBe("closing");
-    await act(() => vi.runAllTimersAsync());
+    await flush(() => vi.runAllTimersAsync());
     expect(getModalStatus()).toBe("closed");
   });
 
@@ -195,17 +208,20 @@ describe("連続", () => {
     const modal = createModal("default");
     renderModal(modal);
     void modal.open();
-    await act(() => vi.runAllTimersAsync());
+    await flush(() => vi.runAllTimersAsync());
 
     // Act
-    await act(async () => {
+    flush(() => {
       void modal.close();
       void modal.open();
     });
 
+    await Promise.resolve();
+    flush();
+
     // Assert
     expect(getModalStatus()).toBe("closing");
-    await act(() => vi.advanceTimersToNextTimerAsync());
+    await flush(() => vi.advanceTimersToNextTimerAsync());
     expect(getModalStatus()).toBe("open");
   });
 });
