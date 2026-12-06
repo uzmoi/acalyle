@@ -1,0 +1,12 @@
+diff --git a/dist/solid.dev.js b/dist/solid.dev.js
+index a8d7bd88c543c29b57f0d55bdde98d0db7e6fb31..673cea283443658243ec0422c881638dcfe629fd 100644
+--- a/dist/solid.dev.js
++++ b/dist/solid.dev.js
+@@ -1765,6 +1765,6 @@ function shareAsyncIterable(source) {
+ }
+ const OBSERVE = OBSERVE$1 ;
+ const DEV = DEV$1 ;
+-installConsoleFooter();
++if (DEV) installConsoleFooter();
+ 
+ export { $DEVCOMP, DEV, Errored, For, Hydration, Loading, Match, NoHydration, OBSERVE, Repeat, Reveal, Show, Switch, UNASKED, adoptedAnswerStream, applyPatches, beginEdgesRender, children, createComponent, createContext, createDeferred, createEffect, createErrorBoundary, createLoadingBoundary, createMemo, createOptimistic, createOptimisticStore, createProjection, createRenderEffect, createRevealOrder, createRoot, createSignal, createStore, createUniqueId, creationStamp, dynamicComponent, dynamicCore, enableHydration, enableServerComponentHydration, forwardIteratorReturn, from, getProjectionTrace, hasLoadingWindow, inLiveServerComponentScope, inServerComponentScope, isAsyncIterable, isHydratable, isHydrating, lazy, lazyModule, markTopLevelSnapshotScope, noHydrationId, onHydrationEnd, readHydratedValue, readSerializedOrCompute, reportServerError, runInServerComponentScope, shareAsyncIterable, sharedConfig, ssrHandleError, ssrSanitizeError, ssrScope, subFetch, syncThenable, trackFillReads, useContext, withHydrationGate, wrapFirstYield };
