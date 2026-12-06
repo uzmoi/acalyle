@@ -5,11 +5,7 @@ import { tth } from "#/entities/theme";
 import { type NoteModalInput, modal } from "../model/modal";
 import { NoteModalContent } from "./content";
 
-const renderModalContent = ({
-  bookRef,
-  bookId,
-  noteId,
-}: NoteModalInput): Element => (
+const renderModalContent = (input: () => NoteModalInput): Element => (
   <div
     class={[
       ":uno: absolute inset-16 m-auto max-w-[min(80%,96rem)] rounded-lg",
@@ -19,7 +15,7 @@ const renderModalContent = ({
       }),
     ]}
   >
-    <NoteModalContent bookRef={bookRef} bookId={bookId} noteId={noteId} />
+    <NoteModalContent {...input()} />
   </div>
 );
 

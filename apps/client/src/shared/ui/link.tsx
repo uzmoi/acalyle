@@ -5,7 +5,6 @@ import type { Component } from "solid-js";
 import { tth } from "#/entities/theme";
 
 export interface LinkProps extends UseLinkPropsOptions {
-  target?: React.HTMLAttributeAnchorTarget;
   button?: boolean;
 }
 

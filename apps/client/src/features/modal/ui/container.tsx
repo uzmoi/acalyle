@@ -17,15 +17,15 @@ const modals: ModalRenderers = {
   },
 };
 
-const renderModal = (data: ModalInput): Element => (
+const renderModal = (data: () => ModalInput): Element => (
   <div
     class={[
       ":uno: rounded shadow-lg",
       style({ ...center(), ...tth.style("app-bg") }),
     ]}
   >
-    {modals[data.type](data.input, result => {
-      void data.close(result);
+    {modals[data().type](data().input, result => {
+      void data().close(result);
     })}
   </div>
 );
