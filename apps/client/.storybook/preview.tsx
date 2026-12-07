@@ -1,4 +1,5 @@
 import { definePreview } from "storybook-solidjs-vite";
+import { render } from "@solidjs/web";
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
 import { faker } from "@faker-js/faker";
@@ -36,6 +37,13 @@ const preview = definePreview({
     backgrounds: { value: "dark" },
   },
   decorators: [withTanstackRouter, withThemeProvider, withLucideProvider],
+  // XXX: 初回レンダリングが正しくされない？ので
+  // storybook-solidjs-vite のバグ？
+  // なぜこれを追加したら直ったのかは不明
+  renderToCanvas(context, element) {
+    context.showMain();
+    return render(context.storyFn, element);
+  },
   render(args, { component, loaded }) {
     const Component = component!;
     return <Component {...args} {...loaded.args} />;
