@@ -54,6 +54,7 @@ export default defineConfig(({ command }) => ({
   optimizeDeps: {
     // @lucide/solid が.jsxなファイルをエクスポートしておりこれをpre-bundleしないと
     // アイコンの数だけ一気にdev serverにリクエストが飛んできて死ぬ。
+    include: ["@lucide/solid"],
     extensions: [".mjs", ".js", ".ts", ".mts", ".jsx"],
     rolldownOptions: {
       plugins: [solid()],
