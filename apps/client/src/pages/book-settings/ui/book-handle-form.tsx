@@ -7,7 +7,7 @@ import {
   normalizeBookHandle,
   useBookHandleStatus,
 } from "#/features/book-form";
-import { confirm } from "#/features/modal";
+import { confirm } from "#/features/dialog";
 import { changeBookHandle } from "../model";
 
 export const BookHandleForm: Component<{

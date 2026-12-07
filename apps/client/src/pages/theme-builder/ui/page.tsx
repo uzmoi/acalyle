@@ -3,7 +3,7 @@ import { type Component, For, createSignal } from "solid-js";
 import { useWebStorage } from "#/shared/web-storage";
 import { Link } from "#/shared/ui";
 import { THEME_TOKEN_KEYS, createThemeDefinitionStyle } from "#/entities/theme";
-import { confirm } from "#/features/modal";
+import { confirm } from "#/features/dialog";
 import { PREVIEW_PAGES, type PreviewPage } from "../model/preview";
 import { themeStorage } from "../model/storage";
 import { Preview } from "./preview";
