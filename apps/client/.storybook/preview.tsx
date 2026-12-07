@@ -1,6 +1,8 @@
 import "@acalyle/ui/dist/style.css";
 import "virtual:uno.css";
 
+import "vanilla-colorful/hex-alpha-color-picker.js";
+
 import { definePreview } from "storybook-solidjs-vite";
 import { render } from "@solidjs/web";
 import addonA11y from "@storybook/addon-a11y";
