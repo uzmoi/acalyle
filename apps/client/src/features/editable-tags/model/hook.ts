@@ -1,13 +1,13 @@
 import { isNotNil } from "es-toolkit";
-import { useReducer } from "react";
-import type { NoteId } from "~/entities/note";
+import { createSignal } from "solid-js";
+import type { NoteId } from "#/entities/note";
 import {
   type Tag,
   type TagObject,
   type TagSymbol,
   parseTag,
   tagToString,
-} from "~/entities/tag";
+} from "#/entities/tag";
 import { updateNoteTagsMutation } from "../api";
 import { tagsDiff } from "./diff";
 
@@ -21,37 +21,39 @@ export type Action =
   | { type: "upsert"; tag: Tag }
   | { type: "remove"; tag: TagSymbol };
 
-const reducer = (state: State | null, action: Action): State | null => {
-  switch (action.type) {
-    case "start": {
-      return {
-        tags: action.tags.map(parseTag).filter(isNotNil),
-      };
+const reducer =
+  (action: Action) =>
+  (state: State | null): State | null => {
+    switch (action.type) {
+      case "start": {
+        return {
+          tags: action.tags.map(parseTag).filter(isNotNil),
+        };
+      }
+      case "end": {
+        return null;
+      }
+      case "upsert": {
+        if (state == null) return null;
+        const newTag = parseTag(action.tag);
+        if (newTag == null) return state;
+        const index = state.tags.findIndex(tag => tag.symbol === newTag.symbol);
+        return {
+          tags:
+            index === -1 ?
+              [...state.tags, newTag]
+            : state.tags.with(index, newTag),
+        };
+      }
+      case "remove": {
+        if (state == null) return null;
+        return {
+          tags: state.tags.filter(tag => tag.symbol !== action.tag),
+        };
+      }
+      // No Default: Returned in all cases.
     }
-    case "end": {
-      return null;
-    }
-    case "upsert": {
-      if (state == null) return null;
-      const newTag = parseTag(action.tag);
-      if (newTag == null) return state;
-      const index = state.tags.findIndex(tag => tag.symbol === newTag.symbol);
-      return {
-        tags:
-          index === -1 ?
-            [...state.tags, newTag]
-          : state.tags.with(index, newTag),
-      };
-    }
-    case "remove": {
-      if (state == null) return null;
-      return {
-        tags: state.tags.filter(tag => tag.symbol !== action.tag),
-      };
-    }
-    // No Default: Returned in all cases.
-  }
-};
+  };
 
 interface EditableTagsOps {
   start: (tags: readonly Tag[]) => void;
@@ -60,27 +62,31 @@ interface EditableTagsOps {
   removeTag: (tag: TagSymbol) => void;
 }
 
-export const useEditableTags = (): readonly [State | null, EditableTagsOps] => {
-  const [state, dispatch] = useReducer(reducer, null);
+export const useEditableTags = (): readonly [
+  () => State | null,
+  EditableTagsOps,
+] => {
+  const [state, dispatch] = createSignal<State | null>(null);
 
   return [
     state,
     {
       start(tags) {
-        dispatch({ type: "start", tags });
+        dispatch(reducer({ type: "start", tags }));
       },
       end(noteId, tags) {
-        dispatch({ type: "end" });
-        if (state != null) {
-          const modifiedTags = state.tags.map(tagToString);
+        const modifiedTagsState = state();
+        dispatch(reducer({ type: "end" }));
+        if (modifiedTagsState != null) {
+          const modifiedTags = modifiedTagsState.tags.map(tagToString);
           void updateNoteTagsMutation(noteId, tagsDiff(tags, modifiedTags));
         }
       },
       upsertTag(tag) {
-        dispatch({ type: "upsert", tag });
+        dispatch(reducer({ type: "upsert", tag }));
       },
       removeTag(tag) {
-        dispatch({ type: "remove", tag });
+        dispatch(reducer({ type: "remove", tag }));
       },
     },
   ] as const;

@@ -9,7 +9,8 @@
     "**/*.stories.*",
   ],
   "compilerOptions": {
-    "jsx": "react-jsx",
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
     "paths": { "~/*": ["./src/*"] },
     "allowArbitraryExtensions": true,
     "noEmit": false,

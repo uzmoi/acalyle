@@ -1,10 +1,11 @@
-import { createFileRoute, useLoaderData } from "@tanstack/react-router";
-import { NoteListPage } from "~/pages/note-list";
+import { createFileRoute, useLoaderData } from "@tanstack/solid-router";
+import type { Component } from "solid-js";
+import { NoteListPage } from "#/pages/note-list";
 
-const RouteComponent: React.FC = () => {
-  const { book } = useLoaderData({ from: Route.parentRoute.id });
+const RouteComponent: Component = () => {
+  const loaderData = useLoaderData({ from: Route.parentRoute.id });
 
-  return <NoteListPage book={book} />;
+  return <NoteListPage book={loaderData().book} />;
 };
 
 export const Route = /* #__PURE__ */ createFileRoute("/books/$bookRef/")({

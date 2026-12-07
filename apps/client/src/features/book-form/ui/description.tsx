@@ -1,37 +1,37 @@
 import { TextInput } from "@acalyle/ui";
-import { cx, style } from "asarina";
-import { useId } from "react";
+import { style } from "asarina";
+import type { Component } from "solid-js";
 import { tth } from "#/entities/theme";
 import { MAX_DESCRIPTION_LENGTH } from "../model/validation";
 
-export const DescriptionField: React.FC<{
+export const DescriptionField: Component<{
   value: string;
   onChange: (description: string) => void;
-}> = ({ value, onChange }) => {
+}> = props => {
   // oxlint-disable-next-line typescript/no-misused-spread
-  const descriptionLength = [...value].length; // code points length
-  const id = useId();
+  const descriptionLength = (): number => [...props.value].length; // code points length
+  const id = "book_description_field";
 
   return (
     // FIXME: ここに flex-grow あるのよくない。
-    <div className=":uno: flex-grow line-height-none">
-      <label htmlFor={id} className=":uno: mb-1 inline-block text-sm font-bold">
+    <div class=":uno: flex-grow line-height-none">
+      <label for={id} class=":uno: mb-1 inline-block text-sm font-bold">
         Description
       </label>
       <TextInput
         id={id}
-        className=":uno: w-full"
-        aria-invalid={descriptionLength > MAX_DESCRIPTION_LENGTH}
-        value={value}
-        onValueChange={onChange}
+        class=":uno: w-full"
+        aria-invalid={`${descriptionLength() > MAX_DESCRIPTION_LENGTH}`}
+        value={props.value}
+        onValueChange={props.onChange}
       />
       <p
-        className={cx(
+        class={[
           ":uno: mt-1 text-xs [[aria-invalid=true]+&]:text-red",
           style(tth.style("ui-muted-text")),
-        )}
+        ]}
       >
-        {descriptionLength} / {MAX_DESCRIPTION_LENGTH} 文字
+        {descriptionLength()} / {MAX_DESCRIPTION_LENGTH} 文字
       </p>
     </div>
   );

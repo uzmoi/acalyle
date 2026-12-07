@@ -1,24 +1,24 @@
 import { TextInput } from "@acalyle/ui";
-import { useId } from "react";
+import type { Component } from "solid-js";
 
-export const TitleField: React.FC<{
+export const TitleField: Component<{
   value: string;
   onChange: (title: string) => void;
-}> = ({ value, onChange }) => {
-  const id = useId();
+}> = props => {
+  const id = "book_title_field";
 
   return (
     // FIXME: ここに flex-grow あるのよくない。
-    <div className=":uno: flex-grow line-height-none">
-      <label htmlFor={id} className=":uno: mb-1 inline-block text-sm font-bold">
+    <div class=":uno: flex-grow line-height-none">
+      <label for={id} class=":uno: mb-1 inline-block text-sm font-bold">
         Title
-        <span className=":uno: ml-2">(required)</span>
+        <span class=":uno: ml-2">(required)</span>
       </label>
       <TextInput
         id={id}
-        className=":uno: w-full"
-        value={value}
-        onValueChange={onChange}
+        class=":uno: w-full"
+        value={props.value}
+        onValueChange={props.onChange}
         required
       />
     </div>

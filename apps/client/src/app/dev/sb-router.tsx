@@ -1,11 +1,11 @@
-import type { Preview } from "@storybook/react-vite";
+import type { Preview } from "storybook-solidjs-vite";
 import {
   RouterProvider,
   createMemoryHistory,
   createRootRoute,
   createRoute,
   createRouter,
-} from "@tanstack/react-router";
+} from "@tanstack/solid-router";
 
 // https://github.com/TanStack/router/discussions/952#discussioncomment-8714622
 const router = /* #__PURE__ */ (() => {

@@ -1,4 +1,5 @@
 import { DateTime, type DurationObject, Interval } from "@rizzzse/datetime";
+import type { Component } from "solid-js";
 
 const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
   dateStyle: "long",
@@ -23,14 +24,14 @@ const formatRelative = (dur: DurationObject): string => {
   return relativeTimeFormat.format(-dur[unit], unit);
 };
 
-export const DateTimeView: React.FC<{
+export const DateTimeView: Component<{
   dt: string;
-}> = ({ dt }) => {
-  const at = DateTime.from(dt);
+}> = props => {
+  const at = (): DateTime => DateTime.from(props.dt);
 
   return (
-    <time dateTime={dt} title={dateTimeFormat.format(at.valueOf())}>
-      {formatRelative(Interval.from(at, DateTime.now()))}
+    <time datetime={props.dt} title={dateTimeFormat.format(at().valueOf())}>
+      {formatRelative(Interval.from(at(), DateTime.now()))}
     </time>
   );
 };

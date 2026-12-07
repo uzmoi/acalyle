@@ -1,21 +1,22 @@
-import { cx, style } from "asarina";
+import type { ComponentProps } from "@solidjs/web";
+import { style } from "asarina";
+import { type Component, omit } from "solid-js";
 import { vars } from "../theme";
+import type { Omit } from "../types";
 
-export interface AlertProps extends Omit<React.ComponentProps<"div">, "role"> {
+export interface AlertProps extends Omit<ComponentProps<"div">, "role"> {
   type: "error" | "warning" | "success";
 }
 
-export const Alert: React.FC<AlertProps> = ({
-  type,
-  className,
-  ...restProps
-}) => {
+export const Alert: Component<AlertProps> = props => {
+  const rest = omit(props, "type", "class");
+
   return (
     <div
-      {...restProps}
+      {...rest}
       role="alert"
-      data-alert={type}
-      className={cx(
+      data-alert={props.type}
+      class={[
         style({
           padding: "0.75em 1.25em",
           border: "1px solid var(--alert-color)",
@@ -30,8 +31,8 @@ export const Alert: React.FC<AlertProps> = ({
             "--alert-color": vars.color.success,
           },
         }),
-        className,
-      )}
+        props.class,
+      ]}
     />
   );
 };

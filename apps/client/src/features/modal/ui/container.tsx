@@ -1,12 +1,13 @@
 import { ModalContainer, center } from "@acalyle/ui";
-import { cx, style } from "asarina";
+import { style } from "asarina";
+import type { Component, Element } from "solid-js";
 import { tth } from "#/entities/theme";
 import { type ModalInput, type Modals, modal } from "../model/store";
 import { ConfirmForm } from "./confirm";
 
 type ModalRenderers = {
   [P in keyof Modals]: Modals[P] extends (input: infer I) => infer O ?
-    (input: I, close: (output: O) => void) => React.ReactNode
+    (input: I, close: (output: O) => void) => Element
   : never;
 };
 
@@ -16,19 +17,19 @@ const modals: ModalRenderers = {
   },
 };
 
-const renderModal = (data: ModalInput): React.ReactNode => (
+const renderModal = (data: () => ModalInput): Element => (
   <div
-    className={cx(
+    class={[
       ":uno: rounded shadow-lg",
       style({ ...center(), ...tth.style("app-bg") }),
-    )}
+    ]}
   >
-    {modals[data.type](data.input, result => {
-      void data.close(result);
+    {modals[data().type](data().input, result => {
+      void data().close(result);
     })}
   </div>
 );
 
-export const QuickModalContainer: React.FC = () => {
+export const QuickModalContainer: Component = () => {
   return <ModalContainer modal={modal} render={renderModal} />;
 };

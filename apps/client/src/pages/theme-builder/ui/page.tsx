@@ -1,30 +1,30 @@
 import { Button, Select, Spacer } from "@acalyle/ui";
+import { type Component, For, createSignal } from "solid-js";
 import { useWebStorage } from "#/shared/web-storage";
 import { Link } from "#/shared/ui";
 import { THEME_TOKEN_KEYS, createThemeDefinitionStyle } from "#/entities/theme";
 import { confirm } from "#/features/modal";
-import { useState } from "react";
 import { PREVIEW_PAGES, type PreviewPage } from "../model/preview";
 import { themeStorage } from "../model/storage";
 import { Preview } from "./preview";
 import { ThemeTokenRow } from "./theme-token-row";
 
-export const ThemeBuilderPage: React.FC = () => {
+export const ThemeBuilderPage: Component = () => {
   const [currentTheme, setTheme, resetTheme] = useWebStorage(themeStorage);
-  const [previewPage, setPreviewPage] = useState<PreviewPage>("note");
+  const [previewPage, setPreviewPage] = createSignal<PreviewPage>("note");
 
   return (
-    <div className=":uno: mx-auto max-w-screen-xl px-8 py-4">
-      <div className=":uno: flex gap-2">
-        <Link to="/tools" className=":uno: text-lg">
+    <div class=":uno: mx-auto max-w-screen-xl px-8 py-4">
+      <div class=":uno: flex gap-2">
+        <Link to="/tools" class=":uno: text-lg">
           tools
         </Link>
-        <span className=":uno: text-lg">/</span>
-        <h1 className=":uno: text-xl">Theme Builder</h1>
+        <span class=":uno: text-lg">/</span>
+        <h1 class=":uno: text-xl">Theme Builder</h1>
         <Button
-          className=":uno: ml-auto"
+          class=":uno: ml-auto"
           onClick={() => {
-            const json = JSON.stringify(currentTheme, null, "  ");
+            const json = JSON.stringify(currentTheme(), null, "  ");
             void navigator.clipboard.writeText(json);
           }}
         >
@@ -32,10 +32,10 @@ export const ThemeBuilderPage: React.FC = () => {
         </Button>
       </div>
       <Spacer size="1.25rem" />
-      <div className=":uno: flex gap-4">
-        <div className=":uno: flex flex-col gap-2 min-w-48">
-          <div className=":uno: flex gap-4 items-center">
-            <h2 className=":uno: flex-1 text-lg">Tokens</h2>
+      <div class=":uno: flex gap-4">
+        <div class=":uno: flex flex-col gap-2 min-w-48">
+          <div class=":uno: flex gap-4 items-center">
+            <h2 class=":uno: flex-1 text-lg">Tokens</h2>
             <Button
               onClick={() => {
                 const message =
@@ -50,38 +50,37 @@ export const ThemeBuilderPage: React.FC = () => {
               Reset
             </Button>
           </div>
-          {THEME_TOKEN_KEYS.map(key => (
-            <ThemeTokenRow
-              key={key}
-              tokenKey={key}
-              theme={currentTheme}
-              onChange={color => {
-                setTheme(theme => ({ ...theme, [key]: color }));
-              }}
-            />
-          ))}
+          <For each={THEME_TOKEN_KEYS}>
+            {key => (
+              <ThemeTokenRow
+                tokenKey={key}
+                theme={currentTheme()}
+                onChange={color => {
+                  setTheme(theme => ({ ...theme, [key]: color }));
+                }}
+              />
+            )}
+          </For>
         </div>
-        <div className=":uno: min-w-md flex-1 flex flex-col gap-2">
-          <div className=":uno: flex gap-4 items-center">
-            <h2 className=":uno: flex-1 text-lg">Preview</h2>
+        <div class=":uno: min-w-md flex-1 flex flex-col gap-2">
+          <div class=":uno: flex gap-4 items-center">
+            <h2 class=":uno: flex-1 text-lg">Preview</h2>
             <Select
-              value={previewPage}
+              value={previewPage()}
               onValueChange={page => {
                 setPreviewPage(page as PreviewPage);
               }}
             >
-              {PREVIEW_PAGES.map(page => (
-                <Select.Option key={page} value={page}>
-                  {page}
-                </Select.Option>
-              ))}
+              <For each={PREVIEW_PAGES}>
+                {page => <Select.Option value={page}>{page}</Select.Option>}
+              </For>
             </Select>
           </div>
           <div
-            className=":uno: flex-1"
-            style={createThemeDefinitionStyle(currentTheme)}
+            class=":uno: flex-1"
+            style={createThemeDefinitionStyle(currentTheme())}
           >
-            <Preview page={previewPage} />
+            <Preview page={previewPage()} />
           </div>
         </div>
       </div>

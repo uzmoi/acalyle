@@ -2,16 +2,22 @@ import {
   createFileRoute,
   useLoaderData,
   useSearch,
-} from "@tanstack/react-router";
+} from "@tanstack/solid-router";
+import type { Component } from "solid-js";
 import * as v from "valibot";
-import type { Cursor } from "#shared/graphql";
-import { BookListPage, fetchBooksPage } from "~/pages/book-list";
+import type { Cursor } from "#/shared/graphql";
+import { BookListPage, fetchBooksPage } from "#/pages/book-list";
 
-const RouteComponent: React.FC = () => {
-  const { query } = useSearch({ from: Route.id });
-  const { fetchingPage } = useLoaderData({ from: Route.id });
+const RouteComponent: Component = () => {
+  const search = useSearch({ from: Route.id });
+  const loaderData = useLoaderData({ from: Route.id });
 
-  return <BookListPage query={query} fetchingPage={fetchingPage} />;
+  return (
+    <BookListPage
+      query={search().query}
+      fetchingPage={loaderData().fetchingPage}
+    />
+  );
 };
 
 export const Route = createFileRoute("/books/")({

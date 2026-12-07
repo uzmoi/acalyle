@@ -1,7 +1,8 @@
 import { faker } from "@faker-js/faker";
+import type { ComponentProps } from "@solidjs/web";
 import { noop } from "es-toolkit";
-import preview from "~/../.storybook/preview";
-import { createRandomBook } from "~/entities/book/dev";
+import preview from "#.storybook/preview";
+import { createRandomBook } from "#/entities/book/dev";
 import { BookListPage } from "./page";
 
 const meta = preview.meta({
@@ -22,7 +23,7 @@ export const Default = meta.story({
           endCursor: null,
         },
       }),
-    } satisfies React.ComponentProps<typeof BookListPage>,
+    } satisfies ComponentProps<typeof BookListPage>,
   }),
   args: {
     fetchingPage: new Promise(noop),

@@ -1,45 +1,47 @@
 import { Button, ControlGroup, TextInput, visuallyHidden } from "@acalyle/ui";
-import { useRouter } from "@tanstack/react-router";
-import { startTransition, useCallback, useId } from "react";
-import { BiRefresh } from "react-icons/bi";
+import { RefreshCwIcon } from "@lucide/solid";
+import { useRouter } from "@tanstack/solid-router";
+import type { Component } from "solid-js";
 
-export const SearchBar: React.FC<{
+export const SearchBar: Component<{
   initialQuery?: string | undefined;
-}> = ({ initialQuery }) => {
+}> = props => {
   const router = useRouter();
 
   const setQuery = (query: string): void => {
-    startTransition(async () => {
-      await router.navigate({ to: "/books", search: { query } });
-    });
+    void router.navigate({ to: "/books", search: { query } });
   };
 
-  const refetch = useCallback(() => {
+  const refetch = (): void => {
     void router.invalidate();
-  }, [router]);
+  };
 
-  const id = useId();
+  const id = "useId:SearchBar";
 
   return (
-    <form action={refetch} className=":uno: flex-1">
-      <label htmlFor={id} className={visuallyHidden}>
+    <form
+      onSubmit={event => {
+        event.preventDefault();
+        refetch();
+      }}
+      class=":uno: flex-1"
+    >
+      <label for={id} class={visuallyHidden}>
         Search Books
       </label>
-      <ControlGroup className=":uno: flex">
+      <ControlGroup class=":uno: flex">
         <TextInput
           id={id}
           type="search"
-          className=":uno: flex-1"
+          class=":uno: flex-1"
           placeholder="Find a book"
-          defaultValue={initialQuery ?? ""}
+          defaultValue={props.initialQuery ?? ""}
           onValueChange={setQuery}
         />
-        <Button type="submit" className=":uno: p-1">
-          <BiRefresh
-            title="Refresh"
-            size="1.25em"
-            className=":uno: align-top"
-          />
+        <Button type="submit" class=":uno: p-1">
+          <RefreshCwIcon size="1.25em" class=":uno: align-top">
+            <title>Refresh</title>
+          </RefreshCwIcon>
         </Button>
       </ControlGroup>
     </form>

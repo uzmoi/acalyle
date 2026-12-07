@@ -3,11 +3,8 @@ interface CreateModal {
   <T = void, R = void>(defaultValue: R): Modal<T, R>;
 }
 
-export const createModal: CreateModal = (defaultValue?) =>
-  new Modal(defaultValue);
-
 interface Container<TData> {
-  open(data: TData): Promise<void>;
+  open(data: TData): void;
   close(): Promise<void>;
 }
 
@@ -26,8 +23,9 @@ export class Modal<out TData = void, out TResult = void> {
     };
   }
 
-  private _queue: {
+  private readonly _queue: {
     data: TData;
+    // oxlint-disable-next-line typescript/no-invalid-void-type
     resolve(this: void, result: TResult): void;
   }[] = [];
 
@@ -47,7 +45,7 @@ export class Modal<out TData = void, out TResult = void> {
       }
 
       if (this._current == null) {
-        void this._container.open(data);
+        this._container.open(data);
         this._current = { open: true, resolve };
       } else {
         this._queue.push({ data, resolve });
@@ -71,10 +69,13 @@ export class Modal<out TData = void, out TResult = void> {
     if (this._queue.length > 0) {
       const { data, resolve } = this._queue.shift()!;
 
-      void this._container.open(data);
+      this._container.open(data);
       this._current = { open: true, resolve };
     } else {
       this._current = undefined;
     }
   }
 }
+
+export const createModal: CreateModal = (defaultValue?) =>
+  new Modal(defaultValue);

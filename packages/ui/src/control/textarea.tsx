@@ -1,54 +1,50 @@
-import { cx, style } from "asarina";
-import { useRef } from "react";
+import type { ComponentProps, JSX } from "@solidjs/web";
+import { style } from "asarina";
+import { type Component, omit } from "solid-js";
 import { theme } from "../theme";
 import { base } from "./base";
 
 const ZeroWidthSpace = "\u200B";
 
-export interface TextAreaProps extends React.ComponentProps<"textarea"> {
+export interface TextAreaProps extends ComponentProps<"textarea"> {
   unstyled?: boolean;
+  onChange?: JSX.ChangeEventHandler<HTMLTextAreaElement, Event>;
   onValueChange?: (value: string) => void;
 }
 
-export const TextArea: React.FC<TextAreaProps> = ({
-  unstyled,
-  value,
-  defaultValue,
-  onChange,
-  onValueChange,
-  className,
-  ...restProps
-}) => {
-  const dummyEl = useRef<HTMLDivElement>(null);
-  const handleChange =
-    (value == null || (onChange ?? onValueChange)) &&
-    ((e: React.ChangeEvent<HTMLTextAreaElement>) => {
-      if (value == null && dummyEl.current) {
-        dummyEl.current.textContent = e.target.value + ZeroWidthSpace;
-      }
-      onChange?.(e);
-      onValueChange?.(e.target.value);
-    });
+export const TextArea: Component<TextAreaProps> = props => {
+  const rest = omit(props, "unstyled", "onChange", "onValueChange", "class");
+
+  let dummyEl!: HTMLDivElement;
+
+  const onChange: JSX.ChangeEventHandler<
+    HTMLTextAreaElement,
+    Event
+  > = event => {
+    if (props.value == null && dummyEl) {
+      dummyEl.textContent = event.target.value + ZeroWidthSpace;
+    }
+    props.onChange?.(event);
+    props.onValueChange?.(event.target.value);
+  };
 
   return (
     <div
-      className={cx(
-        !unstyled && base,
+      class={[
+        !props.unstyled && base,
         style({
           position: "relative",
           overflowWrap: "break-word",
           whiteSpace: "pre-wrap",
           "--caret-color": theme("control-text"),
         }),
-        className,
-      )}
+        props.class,
+      ]}
     >
       <textarea
-        {...restProps}
-        value={value}
-        defaultValue={defaultValue}
-        onChange={handleChange}
-        className={cx(
+        defaultValue={props.defaultValue}
+        onChange={onChange}
+        class={[
           style({
             position: "absolute",
             inset: 0,
@@ -70,22 +66,23 @@ export const TextArea: React.FC<TextAreaProps> = ({
             wordSpacing: "inherit",
             caretColor: "var(--caret-color)",
           }),
-        )}
-        autoComplete="off"
-        autoCapitalize="off"
-        autoCorrect="off"
-        spellCheck="false"
+        ]}
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        {...rest}
       />
       <div
         ref={dummyEl}
-        className={style({
+        class={style({
           minHeight: "1em",
           pointerEvents: "none",
           userSelect: "none",
         })}
-        aria-hidden
+        aria-hidden="true"
       >
-        {value ?? defaultValue}
+        {props.value ?? props.defaultValue}
         {ZeroWidthSpace}
       </div>
     </div>

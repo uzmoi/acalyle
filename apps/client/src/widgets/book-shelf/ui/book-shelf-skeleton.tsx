@@ -1,23 +1,23 @@
-import { cx, style } from "asarina";
+import { style } from "asarina";
+import { type Component, Repeat } from "solid-js";
 import { tth } from "#/entities/theme";
 
-export const BookShelfSkeleton: React.FC<{
+export const BookShelfSkeleton: Component<{
   count: number;
-}> = ({ count }) => (
+}> = props => (
   <div
-    className={cx(
+    class={[
       ":uno: grid gap-x-5 gap-y-3",
       style({ gridTemplateColumns: "repeat(auto-fill, minmax(24rem, 1fr))" }),
-    )}
+    ]}
   >
-    {Array.from({ length: count }).map((_, i) => (
+    <Repeat count={props.count}>
       <div
-        key={i}
-        className={cx(
+        class={[
           ":uno: flex h-24 animate-pulse rounded-2",
           style(tth.style("book-cover-bg")),
-        )}
+        ]}
       />
-    ))}
+    </Repeat>
   </div>
 );

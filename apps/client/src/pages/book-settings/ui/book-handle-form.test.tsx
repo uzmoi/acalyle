@@ -1,16 +1,16 @@
-import { useNavigate } from "@tanstack/react-router";
-import { render, screen } from "@testing-library/react";
+import { render, screen } from "@solidjs/testing-library";
+import { useNavigate } from "@tanstack/solid-router";
 import { userEvent } from "@testing-library/user-event";
 import { Ok } from "@uzmoi/ut/fp";
 import { expect, test, vi } from "vitest";
-import { type BookId, fetchBookByHandle } from "~/entities/book";
-import { confirm } from "~/features/modal";
+import { type BookId, fetchBookByHandle } from "#/entities/book";
+import { confirm } from "#/features/modal";
 import { changeBookHandle } from "../model";
 import { BookHandleForm } from "./book-handle-form";
 
-vi.mock(import("@tanstack/react-router"));
-vi.mock(import("~/entities/book"));
-vi.mock(import("~/features/modal"));
+vi.mock(import("@tanstack/solid-router"));
+vi.mock(import("#/entities/book"));
+vi.mock(import("#/features/modal"));
 vi.mock(import("../model"), { spy: true });
 
 test("submit", async () => {
@@ -21,7 +21,7 @@ test("submit", async () => {
   const navigate = vi.fn<(opts: object) => Promise<void>>();
   vi.mocked(useNavigate).mockReturnValue(navigate);
 
-  render(<BookHandleForm bookId={bookId} currentHandle={null} />);
+  render(() => <BookHandleForm bookId={bookId} currentHandle={null} />);
 
   await userEvent.type(screen.getByRole("textbox"), "hoge");
   await userEvent.click(screen.getByRole("button"));

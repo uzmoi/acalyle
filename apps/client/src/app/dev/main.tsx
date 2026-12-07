@@ -1,10 +1,6 @@
-import "@acalyle/ui/dist/style.css";
-import "virtual:uno.css";
-
+import { render } from "@solidjs/web";
 import { globalStyle } from "asarina";
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { App } from "~/app/app";
+import { App } from "..";
 
 globalStyle(":root, body, #app", {
   height: "100%",
@@ -12,9 +8,6 @@ globalStyle(":root, body, #app", {
 
 const appEl = document.getElementById("app");
 if (appEl != null) {
-  createRoot(appEl).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  );
+  // oxlint-disable-next-line no-console
+  render(() => <App />, appEl, undefined, { onError: console.log });
 }

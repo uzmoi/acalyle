@@ -1,22 +1,27 @@
-import { cx, style } from "asarina";
+import type { ComponentProps } from "@solidjs/web";
+import { style } from "asarina";
+import { type Component, omit } from "solid-js";
 import { theme } from "../theme";
+import type { Omit } from "../types";
 import { Button } from "./button";
 
-export const Menu: React.FC<React.ComponentProps<"div">> & {
+export const Menu: Component<ComponentProps<"div">> & {
   Item: typeof MenuItem;
 } = props => {
   return <div {...props} role="menu" />;
 };
 
-const MenuItem: React.FC<
-  Omit<React.ComponentProps<typeof Button>, "variant">
+const MenuItem: Component<
+  Omit<ComponentProps<typeof Button>, "unstyled">
 > = props => {
+  const rest = omit(props, "class");
+
   return (
     <Button
-      {...props}
+      {...rest}
       role="menuitem"
       unstyled
-      className={cx(
+      class={[
         style({
           display: "block",
           width: "100%",
@@ -32,15 +37,10 @@ const MenuItem: React.FC<
             backgroundColor: "#fff2",
           },
         }),
-        props.className,
-      )}
+        props.class,
+      ]}
     />
   );
 };
 
-// eslint-disable-next-line pure-module/pure-module
 Menu.Item = MenuItem;
-if (import.meta.env.DEV) {
-  // eslint-disable-next-line pure-module/pure-module
-  Menu.Item.displayName = "Menu.Item";
-}

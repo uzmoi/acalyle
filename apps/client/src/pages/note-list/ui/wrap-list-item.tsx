@@ -1,6 +1,7 @@
 import { visuallyHidden } from "@acalyle/ui";
-import { cx, style } from "asarina";
-import { useCallback } from "react";
+import type { JSX } from "@solidjs/web";
+import { style } from "asarina";
+import type { Component } from "solid-js";
 import { type Book, bookRefOf } from "#/entities/book";
 import { type NoteId, TagList, useNote } from "#/entities/note";
 import { tth } from "#/entities/theme";
@@ -8,43 +9,42 @@ import { openNoteInModal } from "#/features/note-modal";
 import { Link } from "#/shared/ui";
 import { NoteContents } from "~/entities/note/ui/contents";
 
-export const NoteWarpListItem: React.FC<{
+export const NoteWarpListItem: Component<{
   book: Book;
   noteId: NoteId;
-}> = ({ book, noteId }) => {
-  const note = useNote(noteId);
+}> = props => {
+  const note = useNote(() => props.noteId);
 
-  const handleClickLink = useCallback(
-    (e: React.MouseEvent) => {
-      // NOTE: noscript環境でなるべく正しく動くようにLinkのままpreventDefaultしている。
-      // これが本当正しいのかはわからない。
-      e.preventDefault();
-      void openNoteInModal(bookRefOf(book), book.id, noteId);
-    },
-    [book, noteId],
-  );
+  const onClickLink: JSX.EventHandler<HTMLAnchorElement, MouseEvent> = (
+    event,
+  ): void => {
+    // NOTE: noscript環境でなるべく正しく動くようにLinkのままpreventDefaultしている。
+    // これが本当正しいのかはわからない。
+    event.preventDefault();
+    void openNoteInModal(bookRefOf(props.book), props.book.id, props.noteId);
+  };
 
   return (
     <article
-      data-note-id={noteId}
-      className={cx(
+      data-note-id={props.noteId}
+      class={[
         ":uno: relative overflow-hidden rounded p-2",
         style({
           ...tth.style("note-bg", "note-text"),
           border: tth("1px solid $ui-border"),
         }),
-      )}
+      ]}
     >
       <Link
         to="/books/$bookRef/$noteId"
-        params={{ bookRef: bookRefOf(book), noteId }}
-        onClick={handleClickLink}
-        className=":uno: absolute inset-0"
+        params={{ bookRef: bookRefOf(props.book), noteId: props.noteId }}
+        onClick={onClickLink}
+        class=":uno: absolute inset-0"
       >
-        <span className={visuallyHidden}>Open note.</span>
+        <span class={visuallyHidden}>Open note.</span>
       </Link>
-      <NoteContents contents={note.contents} />
-      <TagList tags={note.tags} className=":uno: absolute pos-bottom-1 mx-2" />
+      <NoteContents contents={note().contents} />
+      <TagList tags={note().tags} class=":uno: absolute pos-bottom-1 mx-2" />
     </article>
   );
 };

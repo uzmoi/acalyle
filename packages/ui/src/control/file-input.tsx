@@ -1,4 +1,6 @@
-import { cx } from "asarina";
+import type { ComponentProps, JSX } from "@solidjs/web";
+import { type Component, omit } from "solid-js";
+import type { Omit } from "../types";
 import { reset } from "./base";
 
 // prettier-ignore
@@ -9,13 +11,13 @@ type OmitPropNames = (
   // overridden
   | "type"
   // type="text"
-  | "autoComplete"
-  | "autoCapitalize"
-  | "autoCorrect"
-  | "spellCheck"
+  | "autocomplete"
+  | "autocapitalize"
+  | "autocorrect"
+  | "spellcheck"
   // string
-  | "minLength"
-  | "maxLength"
+  | "minlength"
+  | "maxlength"
   | "pattern"
   | "placeholder"
   | "size"
@@ -32,11 +34,11 @@ type OmitPropNames = (
   | "width"
   | "height"
   // type="image", type="submit"
-  | "formAction"
-  | "formEncType"
-  | "formMethod"
-  | "formNoValidate"
-  | "formTarget"
+  | "formaction"
+  | "formenctype"
+  | "formmethod"
+  | "formnovalidate"
+  | "formtarget"
 );
 
 export type FileInputProps = (
@@ -49,36 +51,32 @@ export type FileInputProps = (
       onFileChange?: (fileList: FileList) => void;
     }
 ) &
-  Omit<React.ComponentProps<"input">, OmitPropNames>;
+  Omit<ComponentProps<"input">, OmitPropNames> & {
+    onChange?: JSX.ChangeEventHandler<HTMLInputElement, Event>;
+  };
 
-export const FileInput: React.FC<FileInputProps> = ({
-  onChange,
-  onFileChange,
-  multiple,
-  className,
-  ...restProps
-}) => {
-  const handleChange =
-    (onChange ?? onFileChange) &&
-    ((e: React.ChangeEvent<HTMLInputElement>) => {
-      onChange?.(e);
-      const files = e.target.files;
-      if (files != null) {
-        if (multiple) {
-          onFileChange?.(files);
-        } else if (files[0] != null) {
-          onFileChange?.(files[0]);
-        }
+export const FileInput: Component<FileInputProps> = props => {
+  const rest = omit(props, "onFileChange", "multiple", "class");
+
+  const onChange: JSX.ChangeEventHandler<HTMLInputElement, Event> = event => {
+    props.onChange?.(event);
+    const { files } = event.target;
+    if (files != null) {
+      if (props.multiple) {
+        props.onFileChange?.(files);
+      } else if (files[0] != null) {
+        props.onFileChange?.(files[0]);
       }
-    });
+    }
+  };
 
   return (
     <input
-      {...restProps}
-      onChange={handleChange}
+      {...rest}
+      onChange={onChange}
       type="file"
-      multiple={multiple}
-      className={cx(reset, className)}
+      multiple={props.multiple}
+      class={[reset, props.class]}
     />
   );
 };

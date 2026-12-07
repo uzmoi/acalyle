@@ -1,10 +1,11 @@
-import { createFileRoute, useLoaderData } from "@tanstack/react-router";
-import { BookSettingsPage } from "~/pages/book-settings";
+import { createFileRoute, useLoaderData } from "@tanstack/solid-router";
+import type { Component } from "solid-js";
+import { BookSettingsPage } from "#/pages/book-settings";
 
-const RouteComponent: React.FC = () => {
-  const { book } = useLoaderData({ from: Route.parentRoute.id });
+const RouteComponent: Component = () => {
+  const loaderData = useLoaderData({ from: Route.parentRoute.id });
 
-  return <BookSettingsPage book={book} />;
+  return <BookSettingsPage book={loaderData().book} />;
 };
 
 export const Route = createFileRoute("/books/$bookRef/settings")({

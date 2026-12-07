@@ -1,17 +1,19 @@
 import { type Theme, createTheme } from "@acalyle/ui";
-import { RouterProvider } from "@tanstack/react-router";
-import { cx, style } from "asarina";
+import { LucideProvider } from "@lucide/solid";
+import { RouterProvider } from "@tanstack/solid-router";
+import { style } from "asarina";
+import type { Component } from "solid-js";
 import { tth, useThemeDefinitionStyle } from "#/entities/theme";
 import { QuickModalContainer } from "#/features/modal";
 import { router } from "./router";
 import { defaultThemeClassName } from "./theme";
 
-export const App: React.FC = () => {
+export const App: Component = () => {
   const themeStyle = useThemeDefinitionStyle();
 
   return (
     <div
-      className={cx(
+      class={[
         defaultThemeClassName,
         ":uno: font-sans",
         style({
@@ -25,11 +27,13 @@ export const App: React.FC = () => {
           } as Theme),
           ...tth.style("app-bg", "ui-text"),
         }),
-      )}
+      ]}
       style={themeStyle}
     >
-      <RouterProvider router={router} />
-      <QuickModalContainer />
+      <LucideProvider size={16}>
+        <RouterProvider router={router} />
+        <QuickModalContainer />
+      </LucideProvider>
     </div>
   );
 };

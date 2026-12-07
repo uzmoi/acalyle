@@ -1,23 +1,20 @@
 import { timeout } from "emnorst";
-import { useDebugValue, useEffect, useState } from "react";
+import { createSignal, onSettled } from "solid-js";
 import type { Modal } from "./modal";
 
 export type State<TData> =
-  | { type: "open"; data: TData }
-  | { type: "closing"; data: TData }
-  | null;
+  { type: "open"; data: TData } | { type: "closing"; data: TData } | null;
+
+export const TRANSITION_DURATION = 200;
 
 export const useModalContainer = <TData, TResult>(
   modal: Modal<TData, TResult>,
-): [State<TData>, "open" | "closing" | "closed"] => {
-  const [state, setState] = useState<State<TData>>(null);
+): [() => State<TData>, () => "open" | "closing" | "closed"] => {
+  const [state, setState] = createSignal<State<TData>>(null);
 
-  useEffect(() => {
+  onSettled(() => {
     return modal.registerContainer({
-      async open(data: TData) {
-        // XXX: なんでかわからんが同期的にsetStateすると無視される場合があり、その対策。
-        await Promise.resolve();
-
+      open(data: TData) {
         setState({ type: "open", data });
       },
       async close() {
@@ -26,14 +23,13 @@ export const useModalContainer = <TData, TResult>(
         await Promise.resolve();
 
         setState(state => state && { type: "closing", data: state.data });
-        // TRANSITION_DURATION
-        await timeout(200);
+        await timeout(TRANSITION_DURATION);
         setState(null);
       },
     });
-  }, [modal]);
+  });
 
-  useEffect(() => {
+  onSettled(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
       if (!e.defaultPrevented && e.key === "Escape" && modal.isOpen()) {
         e.preventDefault();
@@ -41,13 +37,15 @@ export const useModalContainer = <TData, TResult>(
         void modal.close();
       }
     };
+    // oxlint-disable-next-line unicorn/prefer-global-this
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      // oxlint-disable-next-line unicorn/prefer-global-this
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [modal]);
+  });
 
-  useDebugValue(state);
+  const status = (): "open" | "closing" | "closed" => state()?.type ?? "closed";
 
-  return [state, state?.type ?? "closed"];
+  return [state, status];
 };

@@ -1,3 +1,4 @@
+// oxlint-disable no-magic-numbers
 import { style } from "asarina";
 
 export const visuallyHidden = style({
@@ -9,16 +10,21 @@ export const visuallyHidden = style({
   opacity: 0,
   overflow: "hidden",
   border: "none",
+  // oxlint-disable-next-line typescript/no-deprecated
   clip: "rect(0 0 0 0)",
 });
 
 export const corner = (
   y: "upper" | "lower",
   x: "left" | "right",
-): Pick<
-  React.CSSProperties,
-  "position" | "translate" | "left" | "right" | "top" | "bottom"
-> => {
+): {
+  position: "absolute";
+  left?: number;
+  right?: number;
+  top?: number;
+  bottom?: number;
+  translate: string;
+} => {
   const translateX = x === "left" ? -50 : 50;
   const translateY = y === "upper" ? -50 : 50;
   return {

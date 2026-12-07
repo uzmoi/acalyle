@@ -1,10 +1,11 @@
-import { BiClipboard, BiTrash } from "react-icons/bi";
-import type { NoteId } from "~/entities/note";
-import { confirm } from "~/features/modal";
+import { ClipboardIcon, TrashIcon } from "@lucide/solid";
+import type { Element } from "solid-js";
+import type { NoteId } from "#/entities/note";
+import { confirm } from "#/features/modal";
 import { removeNote } from "./mutation";
 
 export interface MenuAction {
-  icon: React.ReactElement;
+  icon: Element;
   text: string;
   disabled?: boolean;
   type?: "danger";
@@ -15,14 +16,14 @@ export const noteActions = (
   noteIds: ReadonlySet<NoteId>,
 ): readonly MenuAction[] => [
   {
-    icon: <BiClipboard />,
+    icon: <ClipboardIcon />,
     text: "Copy note id",
     async action() {
       await navigator.clipboard.writeText([...noteIds].join("\n"));
     },
   },
   {
-    icon: <BiTrash />,
+    icon: <TrashIcon />,
     text: "Remove note",
     type: "danger",
     async action() {

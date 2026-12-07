@@ -1,4 +1,4 @@
-import { remove as removeAccents } from "remove-accents";
+import removeAccents from "remove-accents";
 import type { BookHandle } from "~/entities/book";
 
 export const MAX_HANDLE_LENGTH = 100;

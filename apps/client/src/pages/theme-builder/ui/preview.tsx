@@ -1,5 +1,6 @@
 import { type Theme, createTheme } from "@acalyle/ui";
-import { cx, style } from "asarina";
+import { style } from "asarina";
+import { type Component, Match, Switch } from "solid-js";
 import { tth } from "#/entities/theme";
 import { EditableNote } from "#/features/editable-note";
 import { BookShelf } from "#/widgets/book-shelf";
@@ -10,12 +11,12 @@ import {
   dummyNote,
 } from "../model/preview";
 
-export const Preview: React.FC<{
+export const Preview: Component<{
   page: PreviewPage;
-}> = ({ page }) => {
+}> = props => {
   return (
     <div
-      className={cx(
+      class={[
         ":uno: p-4 overflow-auto h-full",
         style({
           // 移行するまでの繋ぎ
@@ -28,13 +29,16 @@ export const Preview: React.FC<{
           } as Theme),
           ...tth.style("app-bg", "ui-text"),
         }),
-      )}
+      ]}
     >
-      {page === "note" ?
-        <EditableNote bookId={dummyBookId} note={dummyNote} />
-      : page === "bool-shelf" ?
-        <BookShelf books={dummyBooks} />
-      : null}
+      <Switch>
+        <Match when={props.page === "note"}>
+          <EditableNote bookId={dummyBookId} note={dummyNote} />
+        </Match>
+        <Match when={props.page === "bool-shelf"}>
+          <BookShelf books={dummyBooks} />
+        </Match>
+      </Switch>
     </div>
   );
 };

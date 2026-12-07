@@ -1,34 +1,42 @@
+import { type Component, Match, Switch } from "solid-js";
 import { resolveResource } from "../model/utils";
 
 const COLOR_THUMBNAIL_PREFIX = "color:";
 const SIZE_SCALE = 4;
+const DEFAULT_SIZE = 24;
 
-export const BookThumbnail: React.FC<{
+export const BookThumbnail: Component<{
   thumbnail: string;
   size?: number;
-  className?: string;
-}> = ({ thumbnail, size = 24, className }) => {
-  size *= SIZE_SCALE;
-
-  if (thumbnail.startsWith(COLOR_THUMBNAIL_PREFIX)) {
-    return (
-      <svg width={size} height={size} viewBox="0 0 1 1" className={className}>
-        <rect
-          width="1"
-          height="1"
-          fill={thumbnail.slice(COLOR_THUMBNAIL_PREFIX.length)}
-        />
-      </svg>
-    );
-  }
+  class?: string;
+}> = props => {
+  const size = (): number => (props.size ?? DEFAULT_SIZE) * SIZE_SCALE;
 
   return (
-    <img
-      src={resolveResource(thumbnail).href}
-      alt="book thumbnail"
-      width={size}
-      height={size}
-      className={className}
-    />
+    <Switch>
+      <Match when={props.thumbnail.startsWith(COLOR_THUMBNAIL_PREFIX)}>
+        <svg
+          width={size()}
+          height={size()}
+          viewBox="0 0 1 1"
+          class={props.class}
+        >
+          <rect
+            width="1"
+            height="1"
+            fill={props.thumbnail.slice(COLOR_THUMBNAIL_PREFIX.length)}
+          />
+        </svg>
+      </Match>
+      <Match when>
+        <img
+          src={resolveResource(props.thumbnail).href}
+          alt="book thumbnail"
+          width={size()}
+          height={size()}
+          class={props.class}
+        />
+      </Match>
+    </Switch>
   );
 };

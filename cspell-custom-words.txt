@@ -24,6 +24,7 @@ icns
 iframe
 iife
 Importability
+innerhtml
 lefthook
 lightgray
 markuplint
@@ -51,6 +52,7 @@ rrggbbff
 rustc
 rustls
 serde
+solidjs
 sqlx
 tauri
 testid

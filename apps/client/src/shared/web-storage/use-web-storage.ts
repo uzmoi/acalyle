@@ -1,29 +1,23 @@
-import { useCallback, useState } from "react";
 import type { WebStorageEntry } from "./web-storage";
+import { createSignal } from "solid-js";
+
+// oxlint-disable-next-line typescript/no-unsafe-function-type
+type Setter<T> = (value: Exclude<T, Function> | ((value: T) => T)) => void;
 
 export const useWebStorage = <T>(
   entry: WebStorageEntry<T>,
-): readonly [T, (value: T | ((value: T) => T)) => void, () => void] => {
-  const [value, setValue] = useState(() => entry.read());
+): readonly [() => T, Setter<T>, () => void] => {
+  const [value, setValue] = createSignal(() => entry.read());
 
-  const set = useCallback(
-    (updater: T | ((value: T) => T)) => {
-      let newValue: T;
-      setValue(
-        typeof updater === "function" ?
-          value => (newValue = (updater as (value: T) => T)(value))
-        : (newValue = updater),
-      );
-      // 本当にnon-nullか不明。果たしてreactは絶対にsetStateのコールバックを即座に呼んでくれるのか。
-      entry.save(newValue!);
-    },
-    [entry],
-  );
+  const set: Setter<T> = updater => {
+    const newValue = setValue(updater);
+    entry.save(newValue);
+  };
 
-  const reset = useCallback(() => {
+  const reset = (): void => {
     entry.saveRaw(null);
-    setValue(entry.read());
-  }, [entry]);
+    setValue(() => entry.read());
+  };
 
   return [value, set, reset];
 };

@@ -26,6 +26,6 @@ export const ManyTags = meta.story({
       "#tag7",
       "#tag8",
     ] as Tag[],
-    className: style({ width: "24em" }),
+    class: style({ width: "24em" }),
   },
 });

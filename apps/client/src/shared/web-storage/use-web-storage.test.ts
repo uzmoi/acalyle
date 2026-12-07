@@ -1,5 +1,6 @@
-import { renderHook } from "@testing-library/react";
+import { renderHook } from "@solidjs/testing-library";
 import { identity } from "es-toolkit";
+import { flush } from "solid-js";
 import { expect, test, vi } from "vitest";
 import { useWebStorage } from "./use-web-storage";
 import { declareStorage } from "./web-storage";
@@ -10,25 +11,24 @@ test("useWebStorage", () => {
   );
   storage.read.mockReturnValue(null);
 
-  const { result, rerender } = renderHook(useWebStorage<string | null>, {
-    initialProps: storage,
-  });
+  const [value, setValue, reset] = renderHook(useWebStorage<string | null>, [
+    storage,
+  ]).result;
 
-  {
-    const [state, setState] = result.current;
-    expect(state).toBeNull();
-    setState("value1");
-    expect(storage.save).toHaveBeenCalledWith("value1");
-  }
+  expect(value()).toBeNull();
 
-  rerender(storage);
-  {
-    const [state, _setState] = result.current;
-    expect(state).toBe("value1");
-    // setStateのコールバックが即座に呼ばれないのでstorage.saveにundefinedが渡されてしまう。
-    // testing-libraryが正しく実装されていないのか、そもreactがそんな保証をしていないのか。
-    // とりあえず実際のページでは動いてるからﾖｼ！
-    // setState(() => "value2");
-    // expect(storage.save).toHaveBeenCalledWith("value2");
-  }
+  setValue("value1");
+  expect(storage.save).toHaveBeenCalledWith("value1");
+  flush();
+  expect(value()).toBe("value1");
+
+  setValue(() => "value2");
+  expect(storage.save).toHaveBeenCalledWith("value2");
+  flush();
+  expect(value()).toBe("value2");
+
+  reset();
+  expect(storage.saveRaw).toHaveBeenCalledWith(null);
+  flush();
+  expect(value()).toBeNull();
 });

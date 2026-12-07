@@ -1,18 +1,17 @@
 import { base, theme } from "@acalyle/ui";
-import { cx, style } from "asarina";
-import { type UseLinkPropsOptions, useLinkProps } from "@tanstack/react-router";
+import { type UseLinkPropsOptions, useLinkProps } from "@tanstack/solid-router";
+import { style } from "asarina";
+import type { Component } from "solid-js";
 import { tth } from "#/entities/theme";
 
 export interface LinkProps extends UseLinkPropsOptions {
-  target?: React.HTMLAttributeAnchorTarget;
   button?: boolean;
 }
 
-export const Link: React.FC<LinkProps> = ({ button, className, ...rest }) => {
-  const props = useLinkProps(rest, rest.ref as React.Ref<Element>);
+export const Link: Component<LinkProps> = props => {
+  const linkProps = useLinkProps(props);
 
-  // oxlint-disable-next-line react/immutability
-  if ("disabled" in props) delete props.disabled;
+  // if ("disabled" in props) delete props.disabled;
 
   const buttonStyle = style({
     "&:hover": {
@@ -35,15 +34,15 @@ export const Link: React.FC<LinkProps> = ({ button, className, ...rest }) => {
 
   return (
     <a
-      {...props}
-      className={cx(
+      {...linkProps}
+      class={[
         ":uno: text-inherit",
         style({ "&:not(:any-link)": tth.style("ui-muted-text") }),
-        button && cx(base, buttonStyle),
-        className,
-      )}
+        props.button && [base, buttonStyle],
+        props.class,
+      ]}
     >
-      {rest.children}
+      {props.children}
     </a>
   );
 };

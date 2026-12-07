@@ -3,7 +3,8 @@
   "include": ["src"],
   "exclude": ["**/*.test.*", "**/*.test-d.*", "**/*.stories.*"],
   "compilerOptions": {
-    "jsx": "react-jsx",
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
     "noEmit": false,
     "composite": true,
     "exactOptionalPropertyTypes": false,

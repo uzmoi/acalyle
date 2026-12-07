@@ -1,43 +1,42 @@
 import { Button, ControlGroup, Popover, Spinner } from "@acalyle/ui";
-import { useNavigate } from "@tanstack/react-router";
-import { cx, style } from "asarina";
-import { Suspense, useCallback } from "react";
-import { BiCaretDown } from "react-icons/bi";
+import { ChevronDownIcon } from "@lucide/solid";
+import { useNavigate } from "@tanstack/solid-router";
+import { style } from "asarina";
+import { type Component, Loading } from "solid-js";
 import { type Book, bookRefOf } from "~/entities/book";
 import { createNote } from "../model/mutation";
 import { NoteTemplateSelectList } from "./note-template-select-list";
 
-export const NoteCreateButton: React.FC<{
+export const NoteCreateButton: Component<{
   book: Book;
-}> = ({ book }) => {
+}> = props => {
   const navigate = useNavigate();
 
-  const createNoteFromTemplateOrNone = useCallback(
-    async (templateName?: string) => {
-      const result = await createNote(book.id, templateName);
-      const noteId = result.unwrap();
-      await navigate({
-        to: "/books/$bookRef/$noteId",
-        params: { bookRef: bookRefOf(book), noteId },
-      });
-    },
-    [book, navigate],
-  );
+  const createNoteFromTemplateOrNone = async (
+    templateName?: string,
+  ): Promise<void> => {
+    const result = await createNote(props.book.id, templateName);
+    const noteId = result.unwrap();
+    await navigate({
+      to: "/books/$bookRef/$noteId",
+      params: { bookRef: bookRefOf(props.book), noteId },
+    });
+  };
 
-  const createNoteWithoutTemplate = useCallback(() => {
+  const createNoteWithoutTemplate = (): void => {
     void createNoteFromTemplateOrNone();
-  }, [createNoteFromTemplateOrNone]);
+  };
 
   return (
-    <Popover className=":uno: inline-block">
+    <Popover class=":uno: inline-block">
       <ControlGroup>
         <Button onClick={createNoteWithoutTemplate}>Add note</Button>
-        <Popover.Button aria-haspopup>
-          <BiCaretDown />
+        <Popover.Button aria-haspopup="true">
+          <ChevronDownIcon />
         </Popover.Button>
       </ControlGroup>
       <Popover.Content
-        className={style({
+        class={style({
           top: "calc(100% + 0.5em)",
           right: 0,
           overflow: "hidden",
@@ -45,21 +44,21 @@ export const NoteCreateButton: React.FC<{
           whiteSpace: "nowrap",
         })}
       >
-        <Suspense
+        <Loading
           fallback={
             <Spinner
-              className={cx(
+              class={[
                 ":uno: relative left-50% my-2 text-3",
                 style({ translate: "-50%", "--size": "1.5em" }),
-              )}
+              ]}
             />
           }
         >
           <NoteTemplateSelectList
-            bookId={book.id}
+            bookId={props.book.id}
             onSelectTemplate={createNoteFromTemplateOrNone}
           />
-        </Suspense>
+        </Loading>
       </Popover.Content>
     </Popover>
   );
