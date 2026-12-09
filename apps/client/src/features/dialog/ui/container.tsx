@@ -1,35 +1,29 @@
-import { ModalContainer, center } from "@acalyle/ui";
+import { center } from "@acalyle/ui";
 import { style } from "asarina";
-import type { Component, Element } from "solid-js";
+import { type Component, Match, Show, Switch } from "solid-js";
 import { tth } from "#/entities/theme";
-import { type ModalInput, type Modals, modal } from "../model/store";
+import { state } from "../model/store";
 import { ConfirmForm } from "./confirm";
 
-type ModalRenderers = {
-  [P in keyof Modals]: Modals[P] extends (input: infer I) => infer O ?
-    (input: I, close: (output: O) => void) => Element
-  : never;
-};
-
-const modals: ModalRenderers = {
-  confirm({ message }, close) {
-    return <ConfirmForm message={message} close={close} />;
-  },
-};
-
-const renderModal = (data: () => ModalInput): Element => (
-  <div
-    class={[
-      ":uno: rounded shadow-lg",
-      style({ ...center(), ...tth.style("app-bg") }),
-    ]}
-  >
-    {modals[data().type](data().input, result => {
-      void data().close(result);
-    })}
-  </div>
-);
-
-export const QuickModalContainer: Component = () => {
-  return <ModalContainer modal={modal} render={renderModal} />;
+export const DialogContainer: Component = () => {
+  return (
+    <div>
+      <Show when={state()}>
+        {state => (
+          <div
+            class={[
+              ":uno: rounded shadow-lg",
+              style({ ...center(), ...tth.style("app-bg") }),
+            ]}
+          >
+            <Switch>
+              <Match when={state().type === "confirm"}>
+                <ConfirmForm message={state().input} close={state().close} />
+              </Match>
+            </Switch>
+          </div>
+        )}
+      </Show>
+    </div>
+  );
 };

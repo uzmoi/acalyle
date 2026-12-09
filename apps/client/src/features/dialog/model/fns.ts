@@ -1,4 +1,4 @@
-import { openModal } from "./store";
+import { openDialog } from "./store";
 
 export const confirm = (message: string): Promise<boolean> =>
-  openModal("confirm", { message });
+  openDialog("confirm", message);

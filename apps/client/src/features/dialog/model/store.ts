@@ -1,26 +1,43 @@
-import { createModal } from "@acalyle/ui";
+import { createRoot, createSignal } from "solid-js";
 
-export interface Modals {
-  confirm(input: { message: string }): boolean;
+export interface Dialogs {
+  confirm(input: string): boolean;
 }
 
-export type ModalInput = {
-  [P in keyof Modals]: Modals[P] extends (input: infer I) => infer O ?
-    { type: P; input: I; close: (output: O) => Promise<void> }
+export type DialogState = {
+  [P in keyof Dialogs]: Dialogs[P] extends (input: infer I) => infer O ?
+    { type: P; input: I; close: (output: O) => void }
   : never;
-}[keyof Modals];
+}[keyof Dialogs];
 
-export const modal = /* #__PURE__ */ createModal<ModalInput, unknown>();
+export const { state, openDialog } = createRoot(() => {
+  const [state, setDialogState] = createSignal<DialogState>();
 
-export const openModal = <T extends keyof Modals>(
-  type: T,
-  input: Modals[T] extends (input: infer I) => unknown ? I : never,
-): Promise<ReturnType<Modals[T]>> => {
-  return modal.open({
-    type,
-    input,
-    async close(output: unknown) {
-      await modal.close(output);
-    },
-  } as ModalInput) as Promise<ReturnType<Modals[T]>>;
-};
+  let current: DialogState | undefined;
+  const queue: DialogState[] = [];
+
+  const openDialog = <T extends keyof Dialogs>(
+    type: T,
+    input: Dialogs[T] extends (input: infer I) => unknown ? I : never,
+  ): Promise<ReturnType<Dialogs[T]>> => {
+    return new Promise(resolve => {
+      const state: DialogState = {
+        type,
+        input,
+        close(value) {
+          resolve(value as ReturnType<Dialogs[T]>);
+          if (state === current) current = queue.shift();
+          setDialogState(current);
+        },
+      } as DialogState;
+      if (current == null) {
+        current = state;
+        setDialogState(state);
+      } else {
+        queue.push(state);
+      }
+    });
+  };
+
+  return { state, openDialog };
+});
