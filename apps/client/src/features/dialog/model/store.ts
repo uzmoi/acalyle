@@ -1,12 +1,12 @@
 import { createRoot, createSignal } from "solid-js";
 
-export interface Dialogs {
+interface Dialogs {
   confirm(input: string): boolean;
 }
 
-export type DialogState = {
+type DialogState = {
   [P in keyof Dialogs]: Dialogs[P] extends (input: infer I) => infer O ?
-    { type: P; input: I; close: (output: O) => void }
+    { type: P; input: I; close: (output?: O) => void }
   : never;
 }[keyof Dialogs];
 
@@ -18,13 +18,14 @@ export const { state, openDialog } = createRoot(() => {
 
   const openDialog = <T extends keyof Dialogs>(
     type: T,
+    defaultValue: ReturnType<Dialogs[T]>,
     input: Dialogs[T] extends (input: infer I) => unknown ? I : never,
   ): Promise<ReturnType<Dialogs[T]>> => {
     return new Promise(resolve => {
       const state: DialogState = {
         type,
         input,
-        close(value) {
+        close(value = defaultValue) {
           resolve(value as ReturnType<Dialogs[T]>);
           if (state === current) current = queue.shift();
           setDialogState(current);

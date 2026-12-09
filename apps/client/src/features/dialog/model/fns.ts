@@ -1,4 +1,4 @@
 import { openDialog } from "./store";
 
 export const confirm = (message: string): Promise<boolean> =>
-  openDialog("confirm", message);
+  openDialog("confirm", false, message);

@@ -1,4 +1,4 @@
-import { Button, ControlGroup } from "@acalyle/ui";
+import { Button } from "@acalyle/ui";
 import { CircleExclamationPointIcon } from "@lucide/solid";
 import type { Component } from "solid-js";
 
@@ -15,17 +15,19 @@ export const ConfirmForm: Component<{
   };
 
   return (
-    <form onSubmit={ok} class=":uno: p-5">
-      <p>
-        <CircleExclamationPointIcon class=":uno: align-top text-red mr-1 text-3xl" />
-        <span class=":uno: text-size-xl">{props.message}</span>
-      </p>
-      <div class=":uno: mx-auto mt-3 w-fit">
-        <ControlGroup>
-          <Button onClick={cancel}>cancel</Button>
-          <Button type="submit">ok</Button>
-        </ControlGroup>
+    <div class=":uno: flex flex-col h-full">
+      <div class=":uno: flex-1">
+        <CircleExclamationPointIcon class=":uno: align-bottom mr-4" size="24" />
+        <p class=":uno: mt-4 align-bottom text-xl">{props.message}</p>
       </div>
-    </form>
+      <div class=":uno: ml-auto">
+        <Button onClick={cancel} class=":uno: bg-red-600">
+          Cancel
+        </Button>
+        <Button onClick={ok} class=":uno: ml-2">
+          Confirm
+        </Button>
+      </div>
+    </div>
   );
 };
