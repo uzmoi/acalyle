@@ -89,6 +89,7 @@ export const DialogContainer: Component = () => {
         }),
       ]}
       onClick={onClickBackdrop}
+      data-testid="backdrop"
     >
       <Show when={state() ?? delayed()}>
         {state => (
@@ -102,6 +103,7 @@ export const DialogContainer: Component = () => {
                 border: tth("1px solid $ui-border"),
               }),
             ]}
+            data-testid="content"
           >
             <Switch>
               <Match when={state().type === "confirm"}>
