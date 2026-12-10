@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import type { Tag } from "#entities/tag";
+import type { Tag } from "#/entities/tag";
 import type { Note, NoteId } from "../model/types";
 
 /** @public */

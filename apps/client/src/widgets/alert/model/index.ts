@@ -1,4 +1,4 @@
-import type { GqlFnError } from "#shared/graphql";
+import type { GqlFnError } from "#/shared/graphql";
 
 export const getErrorMessage = (error: unknown): string => {
   if (error instanceof Error && error.cause) {
