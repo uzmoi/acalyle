@@ -4,13 +4,13 @@ import { userEvent } from "@testing-library/user-event";
 import { Ok } from "@uzmoi/ut/fp";
 import { expect, test, vi } from "vitest";
 import { type BookId, fetchBookByHandle } from "#/entities/book";
-import { confirm } from "#/features/modal";
+import { confirm } from "#/features/dialog";
 import { changeBookHandle } from "../model";
 import { BookHandleForm } from "./book-handle-form";
 
 vi.mock(import("@tanstack/solid-router"));
 vi.mock(import("#/entities/book"));
-vi.mock(import("#/features/modal"));
+vi.mock(import("#/features/dialog"));
 vi.mock(import("../model"), { spy: true });
 
 test("submit", async () => {

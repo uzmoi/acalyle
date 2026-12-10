@@ -4,7 +4,7 @@ import { RouterProvider } from "@tanstack/solid-router";
 import { style } from "asarina";
 import type { Component } from "solid-js";
 import { tth, useThemeDefinitionStyle } from "#/entities/theme";
-import { QuickModalContainer } from "#/features/modal";
+import { DialogContainer } from "#/features/dialog";
 import { router } from "./router";
 import { defaultThemeClassName } from "./theme";
 
@@ -32,7 +32,7 @@ export const App: Component = () => {
     >
       <LucideProvider size={16}>
         <RouterProvider router={router} />
-        <QuickModalContainer />
+        <DialogContainer />
       </LucideProvider>
     </div>
   );

@@ -1,7 +1,7 @@
 import { ClipboardIcon, TrashIcon } from "@lucide/solid";
 import type { Element } from "solid-js";
 import type { NoteId } from "#/entities/note";
-import { confirm } from "#/features/modal";
+import { confirm } from "#/features/dialog";
 import { removeNote } from "./mutation";
 
 export interface MenuAction {
