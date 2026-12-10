@@ -1,8 +1,7 @@
-// cspell:ignore nonoctal isnan nonconstructor
+import { defineConfig } from "oxlint";
 
-{
-  "$schema": "node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": [
+export default defineConfig({
+  ignorePatterns: [
     "**/{dist,coverage,__generated__,storybook-static}/**",
     "**/__*",
     "**/*.ignore.*",
@@ -13,26 +12,26 @@
     "**/*.js",
     "apps/tauri/**",
   ],
-  "env": {
-    "builtin": true,
+  env: {
+    builtin: true,
   },
-  "plugins": ["unicorn", "typescript", "import"],
-  "jsPlugins": ["eslint-plugin-solid"],
-  "settings": { "solid": { "version": 2 } },
-  "categories": {
-    "correctness": "error",
-    "restriction": "error",
-    "suspicious": "warn",
-    "pedantic": "warn",
-    "style": "warn",
+  plugins: ["unicorn", "typescript", "import"],
+  jsPlugins: ["eslint-plugin-solid"],
+  settings: { solid: { version: 2 } },
+  categories: {
+    correctness: "error",
+    restriction: "error",
+    suspicious: "warn",
+    pedantic: "warn",
+    style: "warn",
   },
-  "options": {
-    "denyWarnings": true,
-    "reportUnusedDisableDirectives": "warn",
-    "typeAware": true,
-    "typeCheck": true,
+  options: {
+    denyWarnings: true,
+    reportUnusedDisableDirectives: "warn",
+    typeAware: true,
+    typeCheck: true,
   },
-  "rules": {
+  rules: {
     // Correctness (default: error)
     "eslint/no-empty-pattern": "warn",
     "eslint/no-empty-static-block": "warn",
@@ -40,7 +39,7 @@
     "eslint/no-irregular-whitespace": "warn",
     "eslint/no-unsafe-negation": [
       "error",
-      { "enforceForOrderingRelations": true },
+      { enforceForOrderingRelations: true },
     ],
     "eslint/no-unused-labels": "warn",
     "eslint/no-unused-private-class-members": "warn",
@@ -62,7 +61,7 @@
     "unicorn/prefer-string-starts-ends-with": "warn",
 
     // Restriction (default: error)
-    "eslint/default-case": ["error", { "commentPattern": "^no default:" }],
+    "eslint/default-case": ["error", { commentPattern: "^no default:" }],
     "eslint/no-bitwise": "off",
     "eslint/no-console": "warn",
     "eslint/no-div-regex": "warn",
@@ -81,17 +80,17 @@
       "top", "stop", "external", "Plugin", "PluginArray",
     ],
     "eslint/no-undefined": "off",
-    "eslint/no-unused-expressions": ["warn", { "enforceForJSX": true }],
+    "eslint/no-unused-expressions": ["warn", { enforceForJSX: true }],
     "eslint/no-void": "off",
     "typescript/explicit-function-return-type": [
       "warn",
-      { "allowExpressions": true },
+      { allowExpressions: true },
     ],
     "typescript/explicit-member-accessibility": "off",
     "typescript/no-empty-object-type": "off",
     "typescript/no-namespace": [
       "error",
-      { "allowDeclarations": true, "allowDefinitionFiles": true },
+      { allowDeclarations: true, allowDefinitionFiles: true },
     ],
     "typescript/no-non-null-assertion": "off",
     "typescript/promise-function-async": "off",
@@ -100,12 +99,12 @@
     "unicorn/no-nested-ternary": "off",
     "unicorn/no-process-exit": "off",
     "unicorn/prefer-modern-math-apis": "warn",
-    "unicorn/prefer-number-properties": ["warn", { "checkInfinity": false }],
+    "unicorn/prefer-number-properties": ["warn", { checkInfinity: false }],
 
     // Suspicious (default: warn)
     "eslint/no-extend-native": "error",
     "eslint/no-shadow": "off",
-    "eslint/no-underscore-dangle": ["warn", { "allowAfterThis": true }],
+    "eslint/no-underscore-dangle": ["warn", { allowAfterThis: true }],
     "typescript/consistent-return": "off",
     "typescript/no-unnecessary-type-parameters": "off",
     "typescript/no-unsafe-type-assertion": "off",
@@ -113,12 +112,12 @@
 
     // Pedantic (default: warn)
     "eslint/array-callback-return": "off",
-    "eslint/eqeqeq": ["error", "always", { "null": "ignore" }],
+    "eslint/eqeqeq": ["error", "always", { null: "ignore" }],
     "eslint/max-classes-per-file": "off",
-    "eslint/max-depth": ["warn", { "max": 4 }],
-    "eslint/max-lines": ["warn", { "max": 512 }],
-    "eslint/max-lines-per-function": ["warn", { "max": 256 }],
-    "eslint/max-nested-callbacks": ["warn", { "max": 3 }],
+    "eslint/max-depth": ["warn", { max: 4 }],
+    "eslint/max-lines": ["warn", { max: 512 }],
+    "eslint/max-lines-per-function": ["warn", { max: 256 }],
+    "eslint/max-nested-callbacks": ["warn", { max: 3 }],
     "eslint/no-case-declarations": "error",
     "eslint/no-else-return": "off",
     "eslint/no-fallthrough": "error",
@@ -147,7 +146,7 @@
     "eslint/func-names": ["warn", "as-needed"],
     "eslint/id-length": "off",
     "eslint/init-declarations": "off",
-    "eslint/max-params": ["warn", { "max": 4 }],
+    "eslint/max-params": ["warn", { max: 4 }],
     "eslint/max-statements": "off",
     "eslint/new-cap": "off",
     "eslint/no-continue": "off",
@@ -156,14 +155,14 @@
     "eslint/no-magic-numbers": [
       "warn",
       {
-        "ignore": [-1, 0, 1],
-        "ignoreArrayIndexes": true,
-        "ignoreDefaultValues": true,
-        "ignoreClassFieldInitialValues": true,
-        "ignoreReadonlyClassProperties": true,
-        "ignoreEnums": true,
-        "ignoreNumericLiteralTypes": true,
-        "ignoreTypeIndexes": true,
+        ignore: [-1, 0, 1],
+        ignoreArrayIndexes: true,
+        ignoreDefaultValues: true,
+        ignoreClassFieldInitialValues: true,
+        ignoreReadonlyClassProperties: true,
+        ignoreEnums: true,
+        ignoreNumericLiteralTypes: true,
+        ignoreTypeIndexes: true,
       },
     ],
     "eslint/no-multi-str": "off",
@@ -173,7 +172,7 @@
     "eslint/prefer-named-capture-group": "off",
     "eslint/sort-keys": "off",
     "eslint/vars-on-top": "off",
-    "eslint/yoda": ["warn", "never", { "exceptRange": true }],
+    "eslint/yoda": ["warn", "never", { exceptRange: true }],
     "typescript/adjacent-overload-signatures": "error",
     "typescript/consistent-indexed-object-style": "off",
     "typescript/consistent-type-definitions": "off",
@@ -185,23 +184,23 @@
     "unicorn/number-literal-case": "off",
     "unicorn/numeric-separators-style": [
       "warn",
-      { "hexadecimal": { "groupLength": 4 } },
+      { hexadecimal: { groupLength: 4 } },
     ],
     "unicorn/prefer-reflect-apply": "off",
     "unicorn/prefer-string-raw": "off",
 
     // import/export
-    "eslint/sort-imports": ["warn", { "ignoreDeclarationSort": true }],
+    "eslint/sort-imports": ["warn", { ignoreDeclarationSort: true }],
     "import/consistent-type-specifier-style": "off",
     "import/export": "error",
     "import/exports-last": "off",
     "import/group-exports": "off",
-    "import/max-dependencies": ["warn", { "max": 24 }],
+    "import/max-dependencies": ["warn", { max: 24 }],
     "import/named": "error",
     "import/no-absolute-path": "error",
-    "import/no-cycle": ["warn", { "maxDepth": 64, "ignoreExternal": true }],
+    "import/no-cycle": ["warn", { maxDepth: 64, ignoreExternal: true }],
     "import/no-default-export": "warn",
-    "import/no-duplicates": ["warn", { "preferInline": true }],
+    "import/no-duplicates": ["warn", { preferInline: true }],
     "import/no-mutable-exports": "error",
     "import/no-named-as-default-member": "error",
     "import/no-named-export": "off",
@@ -267,12 +266,12 @@
     // server functions never run where browser globals exist
     "solid/no-browser-globals-in-server-function": 2,
   },
-  "overrides": [
+  overrides: [
     {
-      "files": ["**/*.test.*"],
-      "plugins": ["vitest"],
-      "rules": {
-        "vitest/consistent-test-it": ["warn", { "withinDescribe": "test" }],
+      files: ["**/*.test.*"],
+      plugins: ["vitest"],
+      rules: {
+        "vitest/consistent-test-it": ["warn", { withinDescribe: "test" }],
         "vitest/max-expects": "off",
         "vitest/no-conditional-in-test": "off",
         "vitest/no-hooks": "off",
@@ -282,8 +281,8 @@
         "vitest/prefer-expect-assertions": [
           "warn",
           {
-            "onlyFunctionsWithExpectInLoop": true,
-            "onlyFunctionsWithExpectInCallback": true,
+            onlyFunctionsWithExpectInLoop: true,
+            onlyFunctionsWithExpectInCallback: true,
           },
         ],
         "vitest/prefer-lowercase-title": "off",
@@ -295,20 +294,20 @@
       },
     },
     {
-      "files": ["**/*.{config,stories}.*", "**/.storybook/**"],
-      "rules": {
+      files: ["**/*.{config,stories}.*", "**/.storybook/**"],
+      rules: {
         "no-anonymous-default-export": "off",
         "no-default-export": "off",
       },
     },
     {
-      "files": [
+      files: [
         "**/*.{config,stories,dev}.*",
         "**/.storybook/**",
         "**/dev/**",
         "**/*.test.*",
       ],
-      "rules": {
+      rules: {
         "eslint/max-depth": "off",
         "eslint/max-lines": "off",
         "eslint/max-lines-per-function": "off",
@@ -320,12 +319,12 @@
       },
     },
     {
-      "files": ["apps/client/src/app/routes/**"],
-      "rules": {
+      files: ["apps/client/src/app/routes/**"],
+      rules: {
         "eslint/no-use-before-define": "off",
         "react/only-export-components": "off",
         "unicorn/filename-case": "off",
       },
     },
   ],
-}
+});
