@@ -3,11 +3,12 @@ import type { IfUnion } from "emnorst";
 import type { Theme } from "./theme";
 
 export const varName = (key: string): `--${string}` =>
+  // oxlint-disable-next-line no-magic-numbers
   `--${import.meta.env.DEV ? key.replace(":", "-") : hash(key).slice(-5)}`;
 
 export const theme = <
   S extends keyof Theme,
-  K extends S extends S ? keyof Theme[S] : never,
+  K extends (S extends S ? keyof Theme[S] : never),
 >(
   key: IfUnion<S, S, `${S}-${K}`>,
   defaultValue?: string,
