@@ -86,6 +86,19 @@ export default defineConfig({
       "open", "opener", "close", "closed", "focus", "blur",
       "top", "stop", "external", "Plugin", "PluginArray",
     ],
+    "no-restricted-imports": [
+      "error",
+      {
+        patterns: [
+          {
+            group: ["@lucide/solid"],
+            allowImportNamePattern: "Icon$",
+            allowImportNames: ["LucideProvider"],
+            allowTypeImports: true,
+          },
+        ],
+      },
+    ],
     "eslint/no-undefined": "off",
     "eslint/no-unused-expressions": ["warn", { enforceForJSX: true }],
     "eslint/no-void": "off",
