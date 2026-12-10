@@ -1,5 +1,5 @@
 import { List } from "@acalyle/ui";
-import { type Component, For, Show } from "solid-js";
+import { type Component, For, Show, createUniqueId } from "solid-js";
 import type { BookId } from "#/entities/book";
 import { Tag, type TagSymbol } from "#/entities/tag";
 import { useFilteredTags } from "../model/use-filtered-tags";
@@ -11,7 +11,8 @@ export const TagSelectList: Component<{
   addTag: (tag: TagSymbol) => void;
   removeTag: (tag: TagSymbol) => void;
 }> = props => {
-  const id = "useId:TagSelectList";
+  const id = createUniqueId();
+
   const tags = useFilteredTags(
     () => props.bookId,
     () => props.query,

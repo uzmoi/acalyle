@@ -1,5 +1,5 @@
 import { TextInput } from "@acalyle/ui";
-import { type Component, createSignal } from "solid-js";
+import { type Component, createSignal, createUniqueId } from "solid-js";
 import type { BookId } from "#/entities/book";
 import type { TagSymbol } from "#/entities/tag";
 import { TagSelectList } from "./tag-select-list";
@@ -14,7 +14,8 @@ export const TagSelectForm: Component<{
   addTag: (tag: TagSymbol) => void;
   removeTag: (tag: TagSymbol) => void;
 }> = props => {
-  const id = "useId:TagSelectForm";
+  const id = createUniqueId();
+
   const [query, setQuery] = createSignal("");
 
   return (
