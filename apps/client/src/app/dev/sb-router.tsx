@@ -1,4 +1,4 @@
-import type { Preview } from "storybook-solidjs-vite";
+import { createJSXDecorator } from "storybook-solidjs-vite";
 import {
   RouterProvider,
   createMemoryHistory,
@@ -19,11 +19,6 @@ const router = /* #__PURE__ */ (() => {
   return createRouter({ routeTree, history: memoryHistory });
 })();
 
-type SbDecorator = Exclude<
-  Preview["decorators"],
-  readonly unknown[] | undefined
->;
-
-export const withTanstackRouter: SbDecorator = story => (
-  <RouterProvider router={router} defaultComponent={story} />
-);
+export const withTanstackRouter = createJSXDecorator(Story => (
+  <RouterProvider router={router} defaultComponent={Story} />
+));

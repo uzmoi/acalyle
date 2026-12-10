@@ -1,5 +1,5 @@
 import { type Theme, createTheme } from "@acalyle/ui";
-import type { Preview } from "storybook-solidjs-vite";
+import { createJSXDecorator } from "storybook-solidjs-vite";
 import { style } from "asarina";
 import type { FlowComponent } from "solid-js";
 import {
@@ -34,11 +34,8 @@ const ThemeProvider: FlowComponent = props => {
   );
 };
 
-type SbDecorator = Exclude<
-  Preview["decorators"],
-  readonly unknown[] | undefined
->;
-
-export const withThemeProvider: SbDecorator = story => (
-  <ThemeProvider>{story()}</ThemeProvider>
-);
+export const withThemeProvider = createJSXDecorator(Story => (
+  <ThemeProvider>
+    <Story />
+  </ThemeProvider>
+));

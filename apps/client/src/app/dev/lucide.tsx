@@ -1,6 +1,8 @@
 import { LucideProvider } from "@lucide/solid";
-import type { Element } from "solid-js";
+import { createJSXDecorator } from "storybook-solidjs-vite";
 
-export const withLucideProvider = (story: () => Element): Element => (
-  <LucideProvider size={16}>{story()}</LucideProvider>
-);
+export const withLucideProvider = createJSXDecorator(Story => (
+  <LucideProvider size={16}>
+    <Story />
+  </LucideProvider>
+));
