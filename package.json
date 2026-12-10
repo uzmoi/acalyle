@@ -23,6 +23,8 @@
     "cspell": "^9.3.2",
     "eslint": "^9.39.5",
     "eslint-plugin-solid": "^0.20.1",
+    "eslint-plugin-storybook": "10.5.10",
+    "eslint-plugin-testing-library": "^7.1.1",
     "globals": "^13.24.0",
     "lefthook": "^2.1.17",
     "oxlint": "^1.80.0",

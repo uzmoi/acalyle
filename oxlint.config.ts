@@ -1,5 +1,7 @@
 import { defineConfig } from "oxlint";
 import solid from "eslint-plugin-solid/configs/v2";
+import { configs as storybookConfigs } from "eslint-plugin-storybook";
+import testingLibrary from "eslint-plugin-testing-library";
 
 export default defineConfig({
   ignorePatterns: [
@@ -17,7 +19,11 @@ export default defineConfig({
     builtin: true,
   },
   plugins: ["unicorn", "typescript", "import"],
-  jsPlugins: ["eslint-plugin-solid"],
+  jsPlugins: [
+    "eslint-plugin-solid",
+    "eslint-plugin-storybook",
+    "eslint-plugin-testing-library",
+  ],
   settings: { solid: { version: 2 } },
   categories: {
     correctness: "error",
@@ -212,6 +218,7 @@ export default defineConfig({
     "unicorn/import-style": "off",
 
     ...solid.rules,
+    ...testingLibrary.configs.dom.rules,
   },
   overrides: [
     {
@@ -273,5 +280,9 @@ export default defineConfig({
         "unicorn/filename-case": "off",
       },
     },
+    ...storybookConfigs.recommended.overrides.map(({ files, rules }) => ({
+      files: files.map(files => files.replace(/@\([\w|]+\)$/, "*")),
+      rules,
+    })),
   ],
 });
