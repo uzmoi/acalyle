@@ -1,4 +1,5 @@
 import { defineConfig } from "oxlint";
+import solid from "eslint-plugin-solid/configs/v2";
 
 export default defineConfig({
   ignorePatterns: [
@@ -210,61 +211,7 @@ export default defineConfig({
     "import/prefer-default-export": "off",
     "unicorn/import-style": "off",
 
-    // solid (from eslint-plugin-solid/configs/v2)
-    // identifier usage is important
-    "solid/jsx-no-duplicate-props": 2,
-    "solid/jsx-no-undef": 2,
-    "solid/jsx-uses-vars": 2,
-    // replaces the core rule, which can't see the compiler's `ref={el}` assignment
-    "no-unassigned-vars": 0,
-    "solid/no-unassigned-vars": 2,
-    "solid/no-unknown-namespaces": 2,
-    // markup the HTML parser silently restructures
-    "solid/validate-jsx-nesting": 2,
-    // security problems
-    "solid/no-innerhtml": 2,
-    "solid/jsx-no-script-url": 2,
-    // reactivity
-    "solid/components-return-once": 1,
-    "solid/no-destructure": 2,
-    "solid/prefer-for": 2,
-    "solid/reactivity": 1,
-    // these rules are mostly style suggestions
-    "solid/imports": 1,
-    "solid/style-prop": 1,
-    "solid/self-closing-comp": 1,
-    "solid/no-array-handlers": 0,
-    // 1.x APIs that no longer exist; prescriptive migration guidance
-    "solid/removed-api": 2,
-    // 2.0 requires the split createEffect(compute, effect) form
-    "solid/no-single-arg-create-effect": 2,
-    // the store read proxy is read-only; mutations go through the setter's draft
-    "solid/no-store-mutation-outside-setter": 2,
-    // writes inside memos/compute halves create cycles and throw in 2.0 dev
-    "solid/no-write-in-pure-computation": 2,
-    // signals that are never written (or never read) aren't being used as signals
-    "solid/no-unused-signal": 1,
-    // uncalled accessors as DOM attributes render stringified functions
-    "solid/no-accessor-as-prop": 2,
-    // enumerated attributes (draggable, tristate aria-*) want string tokens;
-    // boolean false removes the attribute, a different state than "false"
-    "solid/no-boolean-enumerated-attribute": 2,
-    // manual class-string building works but defeats granular class toggling
-    "solid/prefer-structured-class": 1,
-    // graduated from style to correctness in 2.0: only camelCase `onClick` is
-    // an event handler; lowercase forms are literal attributes
-    "solid/event-handlers": 2,
-    // className/htmlFor pass through as literal attributes the DOM ignores
-    "solid/no-react-specific-props": 2,
-    // server functions are core in 2.0; misplaced/ignored "use server"
-    // directives and broken module-level directive files are silent failures
-    "solid/valid-use-server": 2,
-    // a sync server function returns T during SSR but Promise<T> on the client
-    "solid/require-async-server-function": 2,
-    // editor-time mirror of the compiler's closure-capture validation
-    "solid/no-invalid-server-capture": 2,
-    // server functions never run where browser globals exist
-    "solid/no-browser-globals-in-server-function": 2,
+    ...solid.rules,
   },
   overrides: [
     {
