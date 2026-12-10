@@ -14,6 +14,10 @@ export default defineConfig({
     "**/*.d.*.ts",
     "**/*.js",
     "apps/tauri/**",
+    "packages/core/**",
+    "packages/cssole/**",
+    "packages/eslint-config/**",
+    "packages/logger/**",
   ],
   env: {
     builtin: true,
@@ -232,6 +236,16 @@ export default defineConfig({
 
     ...solid.rules,
     ...testingLibrary.configs.dom.rules,
+    "testing-library/consistent-data-testid": [
+      "warn",
+      { testIdPattern: "^[a-z_]+$" },
+    ],
+    "testing-library/no-debugging-utils": [
+      "warn",
+      { utilsToCheckFor: { debug: false } },
+    ],
+    "testing-library/prefer-explicit-assert": "warn",
+    "testing-library/prefer-user-event": "warn",
   },
   overrides: [
     {
@@ -263,8 +277,9 @@ export default defineConfig({
     {
       files: ["**/*.{config,stories}.*", "**/.storybook/**"],
       rules: {
-        "no-anonymous-default-export": "off",
-        "no-default-export": "off",
+        "import/no-anonymous-default-export": "off",
+        "import/no-default-export": "off",
+        "testing-library/prefer-screen-queries": "off",
       },
     },
     {
