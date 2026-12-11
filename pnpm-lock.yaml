@@ -182,8 +182,6 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@wyw-in-js/shared@2.3.0': 0c7926266cd490e4527ca57ff0091e1b175b10f854f463ba822cfbc4160b2a2c
-  '@wyw-in-js/transform': b60976443ff458504cde6fda320f636d3fc11be8f5c2030938c561709b2b5e30
   solid-js: c2d05f7abc4649406d7140ec44bc93d9a14ba2c862de78848530cc88ec61311f
 
 importers:
@@ -8506,7 +8504,7 @@ snapshots:
 
   '@wyw-in-js/processor-utils@2.3.0(supports-color@8.1.1)':
     dependencies:
-      '@wyw-in-js/shared': 2.3.0(patch_hash=0c7926266cd490e4527ca57ff0091e1b175b10f854f463ba822cfbc4160b2a2c)(supports-color@8.1.1)
+      '@wyw-in-js/shared': 2.3.0(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -8516,7 +8514,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@wyw-in-js/shared@2.3.0(patch_hash=0c7926266cd490e4527ca57ff0091e1b175b10f854f463ba822cfbc4160b2a2c)(supports-color@8.1.1)':
+  '@wyw-in-js/shared@2.3.0(supports-color@8.1.1)':
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
       find-up: 5.0.0
@@ -8532,7 +8530,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@wyw-in-js/transform@2.8.0(patch_hash=b60976443ff458504cde6fda320f636d3fc11be8f5c2030938c561709b2b5e30)(supports-color@8.1.1)(typescript@7.0.2)':
+  '@wyw-in-js/transform@2.8.0(supports-color@8.1.1)(typescript@7.0.2)':
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/trace-mapping': 0.3.31
@@ -8556,7 +8554,7 @@ snapshots:
   '@wyw-in-js/vite@2.8.0(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@wyw-in-js/shared': 2.8.0(supports-color@8.1.1)
-      '@wyw-in-js/transform': 2.8.0(patch_hash=b60976443ff458504cde6fda320f636d3fc11be8f5c2030938c561709b2b5e30)(supports-color@8.1.1)(typescript@7.0.2)
+      '@wyw-in-js/transform': 2.8.0(supports-color@8.1.1)(typescript@7.0.2)
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - bufferutil
@@ -8713,7 +8711,7 @@ snapshots:
   asarina@0.2.2(supports-color@8.1.1):
     dependencies:
       '@wyw-in-js/processor-utils': 2.3.0(supports-color@8.1.1)
-      '@wyw-in-js/shared': 2.3.0(patch_hash=0c7926266cd490e4527ca57ff0091e1b175b10f854f463ba822cfbc4160b2a2c)(supports-color@8.1.1)
+      '@wyw-in-js/shared': 2.3.0(supports-color@8.1.1)
       csstype: 3.2.3
     transitivePeerDependencies:
       - supports-color
