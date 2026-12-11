@@ -3,7 +3,6 @@
   "cacheMaxAge": "2w",
   "tasks": {
     "codegen": {
-      "dependsOn": ["^build"],
       "inputs": ["src/**/*.graphql", "graphql.config.ts"],
       "outputs": [
         "**/__generated__/**",
@@ -13,7 +12,7 @@
       ]
     },
     "build": {
-      "dependsOn": ["check"],
+      "dependsOn": ["^build", "codegen"],
       "inputs": [
         "src/**",
         "!*/**/*.{test,test-d,stories}.*",
@@ -22,24 +21,8 @@
       ],
       "outputs": ["dist/**"]
     },
-    "dev": {
-      "dependsOn": ["codegen"],
-      "cache": false,
-      "persistent": true
-    },
-    "check": {
-      "dependsOn": ["codegen"],
-      "inputs": ["!*/**/*.{test,test-d,stories}.*"]
-    },
-    "lint": {
-      "dependsOn": ["codegen"]
-    },
-    "test": {
-      "dependsOn": ["codegen"],
-      "persistent": true
-    },
     "coverage": {
-      "dependsOn": ["codegen"],
+      "dependsOn": ["^build", "codegen"],
       "outputs": ["coverage/**"]
     }
   }
