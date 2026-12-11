@@ -6,7 +6,7 @@
     "src/theme/reset.ts"
   ],
   "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "types": "src/index.ts",
   "scripts": {
     "build": "vite build",
     "check": "tsc -p tsconfig.main.json --noEmit",

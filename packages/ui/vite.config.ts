@@ -1,10 +1,9 @@
 import solid from "@solidjs/vite-plugin";
 import wywInJS from "@wyw-in-js/vite";
-import dts from "unplugin-dts/vite";
 import { coverageConfigDefaults, defineConfig } from "vitest/config";
 import packageJson from "./package.json" with { type: "json" };
 
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   plugins: [
     solid(),
     wywInJS({
@@ -16,11 +15,6 @@ export default defineConfig(({ command }) => ({
         "@emotion/hash": { unknown: "allow" },
       },
     }),
-    command === "build" &&
-      dts({
-        tsconfigPath: "tsconfig.main.json",
-        bundleTypes: true,
-      }),
   ],
   build: {
     target: "esnext",
@@ -44,4 +38,4 @@ export default defineConfig(({ command }) => ({
       exclude: [...coverageConfigDefaults.exclude, "**/*.stories.tsx"],
     },
   },
-}));
+});
