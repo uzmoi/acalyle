@@ -10,13 +10,26 @@
   "labels": ["dependencies"],
   "automergeStrategy": "squash",
   "rangeStrategy": "bump",
+  "lockFileMaintenance": { "enabled": true },
   "patch": {
-    "groupName": "patch",
-    "lockFileMaintenance": { "enabled": true }
+    "packageRules": [
+      { "groupName": "npm", "matchManagers": ["npm"] },
+      {
+        "groupName": "cargo",
+        "matchManagers": ["cargo"],
+        "dependencyDashboardApproval": true
+      }
+    ]
   },
   "minor": {
-    "groupName": "minor",
-    "lockFileMaintenance": { "enabled": true }
+    "packageRules": [
+      { "groupName": "npm", "matchManagers": ["npm"] },
+      {
+        "groupName": "cargo",
+        "matchManagers": ["cargo"],
+        "dependencyDashboardApproval": true
+      }
+    ]
   },
   "packageRules": [
     { "groupName": "GitHub Actions", "matchManagers": ["github-actions"] },
