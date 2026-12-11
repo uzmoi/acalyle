@@ -18,17 +18,26 @@ test("useWebStorage", () => {
   expect(value()).toBeNull();
 
   setValue("value1");
+
   expect(storage.save).toHaveBeenCalledWith("value1");
+
   flush();
+
   expect(value()).toBe("value1");
 
   setValue(() => "value2");
+
   expect(storage.save).toHaveBeenCalledWith("value2");
+
   flush();
+
   expect(value()).toBe("value2");
 
   reset();
+
   expect(storage.saveRaw).toHaveBeenCalledWith(null);
+
   flush();
+
   expect(value()).toBeNull();
 });

@@ -27,6 +27,7 @@ describe("modal.open, modal.close", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
+
   afterEach(async () => {
     await vi.runAllTimersAsync();
     vi.useRealTimers();
@@ -130,6 +131,7 @@ describe("連続", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
+
   afterEach(async () => {
     await vi.runAllTimersAsync();
     vi.useRealTimers();
@@ -157,7 +159,9 @@ describe("連続", () => {
 
     expect(getModalStatus()).toBe("open");
     expect(screen.getByTestId("content")).toHaveTextContent("second");
+
     await flush(() => vi.runAllTimersAsync());
+
     expect(getModalStatus()).toBe("open");
   });
 
@@ -199,7 +203,9 @@ describe("連続", () => {
     // Assert
     expect(open).toHaveResolvedWith("default");
     expect(getModalStatus()).toBe("closing");
+
     await flush(() => vi.runAllTimersAsync());
+
     expect(getModalStatus()).toBe("closed");
   });
 
@@ -221,7 +227,9 @@ describe("連続", () => {
 
     // Assert
     expect(getModalStatus()).toBe("closing");
+
     await flush(() => vi.advanceTimersToNextTimerAsync());
+
     expect(getModalStatus()).toBe("open");
   });
 });
