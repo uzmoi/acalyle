@@ -30,11 +30,11 @@
     "@solidjs/vite-plugin": "^3.0.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/user-event": "^14.6.6",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "@wyw-in-js/vite": "^2.3.1",
     "happy-dom": "^21.0.0",
     "unplugin-dts": "^1.0.3",
     "vite": "^8.2.6",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   }
 }
