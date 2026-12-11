@@ -21,6 +21,7 @@ describe("getColor", () => {
       "app-bg": "#123456",
       "tag-bg": "$app-bg",
     } as const;
+
     expect(getColor(theme, "tag-bg")).toBe(theme["app-bg"]);
   });
 
@@ -30,6 +31,7 @@ describe("getColor", () => {
       "app-bg": "$tag-bg",
       "tag-bg": "$app-bg",
     } as const;
+
     expect(getColor(onceGetProxy(theme), "tag-bg")).toBe(
       // FALLBACK_THEME["tag-bg"] が $app-bg なので
       FALLBACK_THEME["app-bg"],

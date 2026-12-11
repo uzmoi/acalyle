@@ -132,6 +132,7 @@ export default defineConfig({
     "typescript/consistent-return": "off",
     "typescript/no-unnecessary-type-parameters": "off",
     "typescript/no-unsafe-type-assertion": "off",
+    "unicorn/consistent-function-scoping": "off",
     "unicorn/require-module-specifiers": "off",
 
     // Pedantic (default: warn)

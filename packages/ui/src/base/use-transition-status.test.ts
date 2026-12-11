@@ -14,6 +14,7 @@ describe("useTransitionStatus", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
+
   afterEach(() => {
     vi.useRealTimers();
   });
@@ -43,6 +44,7 @@ describe("useTransitionStatus", () => {
       expect(result()).toBe("entering");
 
       await flush(() => vi.runAllTimersAsync());
+
       expect(result()).toBe("entered");
     });
 
@@ -80,9 +82,11 @@ describe("useTransitionStatus", () => {
       } = renderHook(useTransitionStatusWrapped, []);
 
       flush(() => setShow(true));
+
       expect(status()).toBe("entering");
 
       await flush(() => vi.runAllTimersAsync());
+
       expect(status()).toBe("entered");
     });
 
@@ -128,9 +132,11 @@ describe("useTransitionStatus", () => {
       } = renderHook(useTransitionStatusWrapped, []);
 
       flush(() => setShow(false));
+
       expect(status()).toBe("exiting");
 
       await flush(() => vi.runAllTimersAsync());
+
       expect(status()).toBe("exited");
     });
 
