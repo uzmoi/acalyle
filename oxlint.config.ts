@@ -1,8 +1,10 @@
-// cspell:ignore nonoctal isnan nonconstructor
+import { defineConfig } from "oxlint";
+import solid from "eslint-plugin-solid/configs/v2";
+import { configs as storybookConfigs } from "eslint-plugin-storybook";
+import testingLibrary from "eslint-plugin-testing-library";
 
-{
-  "$schema": "node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": [
+export default defineConfig({
+  ignorePatterns: [
     "**/{dist,coverage,__generated__,storybook-static}/**",
     "**/__*",
     "**/*.ignore.*",
@@ -12,27 +14,35 @@
     "**/*.d.*.ts",
     "**/*.js",
     "apps/tauri/**",
+    "packages/core/**",
+    "packages/cssole/**",
+    "packages/eslint-config/**",
+    "packages/logger/**",
   ],
-  "env": {
-    "builtin": true,
+  env: {
+    builtin: true,
   },
-  "plugins": ["unicorn", "typescript", "import"],
-  "jsPlugins": ["eslint-plugin-solid"],
-  "settings": { "solid": { "version": 2 } },
-  "categories": {
-    "correctness": "error",
-    "restriction": "error",
-    "suspicious": "warn",
-    "pedantic": "warn",
-    "style": "warn",
+  plugins: ["unicorn", "typescript", "import"],
+  jsPlugins: [
+    "eslint-plugin-solid",
+    "eslint-plugin-storybook",
+    "eslint-plugin-testing-library",
+  ],
+  settings: { solid: { version: 2 } },
+  categories: {
+    correctness: "error",
+    restriction: "error",
+    suspicious: "warn",
+    pedantic: "warn",
+    style: "warn",
   },
-  "options": {
-    "denyWarnings": true,
-    "reportUnusedDisableDirectives": "warn",
-    "typeAware": true,
-    "typeCheck": true,
+  options: {
+    denyWarnings: true,
+    reportUnusedDisableDirectives: "warn",
+    typeAware: true,
+    typeCheck: true,
   },
-  "rules": {
+  rules: {
     // Correctness (default: error)
     "eslint/no-empty-pattern": "warn",
     "eslint/no-empty-static-block": "warn",
@@ -40,7 +50,7 @@
     "eslint/no-irregular-whitespace": "warn",
     "eslint/no-unsafe-negation": [
       "error",
-      { "enforceForOrderingRelations": true },
+      { enforceForOrderingRelations: true },
     ],
     "eslint/no-unused-labels": "warn",
     "eslint/no-unused-private-class-members": "warn",
@@ -62,7 +72,7 @@
     "unicorn/prefer-string-starts-ends-with": "warn",
 
     // Restriction (default: error)
-    "eslint/default-case": ["error", { "commentPattern": "^no default:" }],
+    "eslint/default-case": ["error", { commentPattern: "^no default:" }],
     "eslint/no-bitwise": "off",
     "eslint/no-console": "warn",
     "eslint/no-div-regex": "warn",
@@ -80,18 +90,31 @@
       "open", "opener", "close", "closed", "focus", "blur",
       "top", "stop", "external", "Plugin", "PluginArray",
     ],
+    "no-restricted-imports": [
+      "error",
+      {
+        patterns: [
+          {
+            group: ["@lucide/solid"],
+            allowImportNamePattern: "Icon$",
+            allowImportNames: ["LucideProvider"],
+            allowTypeImports: true,
+          },
+        ],
+      },
+    ],
     "eslint/no-undefined": "off",
-    "eslint/no-unused-expressions": ["warn", { "enforceForJSX": true }],
+    "eslint/no-unused-expressions": ["warn", { enforceForJSX: true }],
     "eslint/no-void": "off",
     "typescript/explicit-function-return-type": [
       "warn",
-      { "allowExpressions": true },
+      { allowExpressions: true },
     ],
     "typescript/explicit-member-accessibility": "off",
     "typescript/no-empty-object-type": "off",
     "typescript/no-namespace": [
       "error",
-      { "allowDeclarations": true, "allowDefinitionFiles": true },
+      { allowDeclarations: true, allowDefinitionFiles: true },
     ],
     "typescript/no-non-null-assertion": "off",
     "typescript/promise-function-async": "off",
@@ -100,12 +123,12 @@
     "unicorn/no-nested-ternary": "off",
     "unicorn/no-process-exit": "off",
     "unicorn/prefer-modern-math-apis": "warn",
-    "unicorn/prefer-number-properties": ["warn", { "checkInfinity": false }],
+    "unicorn/prefer-number-properties": ["warn", { checkInfinity: false }],
 
     // Suspicious (default: warn)
     "eslint/no-extend-native": "error",
     "eslint/no-shadow": "off",
-    "eslint/no-underscore-dangle": ["warn", { "allowAfterThis": true }],
+    "eslint/no-underscore-dangle": ["warn", { allowAfterThis: true }],
     "typescript/consistent-return": "off",
     "typescript/no-unnecessary-type-parameters": "off",
     "typescript/no-unsafe-type-assertion": "off",
@@ -113,12 +136,12 @@
 
     // Pedantic (default: warn)
     "eslint/array-callback-return": "off",
-    "eslint/eqeqeq": ["error", "always", { "null": "ignore" }],
+    "eslint/eqeqeq": ["error", "always", { null: "ignore" }],
     "eslint/max-classes-per-file": "off",
-    "eslint/max-depth": ["warn", { "max": 4 }],
-    "eslint/max-lines": ["warn", { "max": 512 }],
-    "eslint/max-lines-per-function": ["warn", { "max": 256 }],
-    "eslint/max-nested-callbacks": ["warn", { "max": 3 }],
+    "eslint/max-depth": ["warn", { max: 4 }],
+    "eslint/max-lines": ["warn", { max: 512 }],
+    "eslint/max-lines-per-function": ["warn", { max: 256 }],
+    "eslint/max-nested-callbacks": ["warn", { max: 3 }],
     "eslint/no-case-declarations": "error",
     "eslint/no-else-return": "off",
     "eslint/no-fallthrough": "error",
@@ -147,7 +170,7 @@
     "eslint/func-names": ["warn", "as-needed"],
     "eslint/id-length": "off",
     "eslint/init-declarations": "off",
-    "eslint/max-params": ["warn", { "max": 4 }],
+    "eslint/max-params": ["warn", { max: 4 }],
     "eslint/max-statements": "off",
     "eslint/new-cap": "off",
     "eslint/no-continue": "off",
@@ -156,14 +179,14 @@
     "eslint/no-magic-numbers": [
       "warn",
       {
-        "ignore": [-1, 0, 1],
-        "ignoreArrayIndexes": true,
-        "ignoreDefaultValues": true,
-        "ignoreClassFieldInitialValues": true,
-        "ignoreReadonlyClassProperties": true,
-        "ignoreEnums": true,
-        "ignoreNumericLiteralTypes": true,
-        "ignoreTypeIndexes": true,
+        ignore: [-1, 0, 1],
+        ignoreArrayIndexes: true,
+        ignoreDefaultValues: true,
+        ignoreClassFieldInitialValues: true,
+        ignoreReadonlyClassProperties: true,
+        ignoreEnums: true,
+        ignoreNumericLiteralTypes: true,
+        ignoreTypeIndexes: true,
       },
     ],
     "eslint/no-multi-str": "off",
@@ -173,7 +196,7 @@
     "eslint/prefer-named-capture-group": "off",
     "eslint/sort-keys": "off",
     "eslint/vars-on-top": "off",
-    "eslint/yoda": ["warn", "never", { "exceptRange": true }],
+    "eslint/yoda": ["warn", "never", { exceptRange: true }],
     "typescript/adjacent-overload-signatures": "error",
     "typescript/consistent-indexed-object-style": "off",
     "typescript/consistent-type-definitions": "off",
@@ -185,23 +208,23 @@
     "unicorn/number-literal-case": "off",
     "unicorn/numeric-separators-style": [
       "warn",
-      { "hexadecimal": { "groupLength": 4 } },
+      { hexadecimal: { groupLength: 4 } },
     ],
     "unicorn/prefer-reflect-apply": "off",
     "unicorn/prefer-string-raw": "off",
 
     // import/export
-    "eslint/sort-imports": ["warn", { "ignoreDeclarationSort": true }],
+    "eslint/sort-imports": ["warn", { ignoreDeclarationSort: true }],
     "import/consistent-type-specifier-style": "off",
     "import/export": "error",
     "import/exports-last": "off",
     "import/group-exports": "off",
-    "import/max-dependencies": ["warn", { "max": 24 }],
+    "import/max-dependencies": ["warn", { max: 24 }],
     "import/named": "error",
     "import/no-absolute-path": "error",
-    "import/no-cycle": ["warn", { "maxDepth": 64, "ignoreExternal": true }],
+    "import/no-cycle": ["warn", { maxDepth: 64, ignoreExternal: true }],
     "import/no-default-export": "warn",
-    "import/no-duplicates": ["warn", { "preferInline": true }],
+    "import/no-duplicates": ["warn", { preferInline: true }],
     "import/no-mutable-exports": "error",
     "import/no-named-as-default-member": "error",
     "import/no-named-export": "off",
@@ -211,68 +234,25 @@
     "import/prefer-default-export": "off",
     "unicorn/import-style": "off",
 
-    // solid (from eslint-plugin-solid/configs/v2)
-    // identifier usage is important
-    "solid/jsx-no-duplicate-props": 2,
-    "solid/jsx-no-undef": 2,
-    "solid/jsx-uses-vars": 2,
-    // replaces the core rule, which can't see the compiler's `ref={el}` assignment
-    "no-unassigned-vars": 0,
-    "solid/no-unassigned-vars": 2,
-    "solid/no-unknown-namespaces": 2,
-    // markup the HTML parser silently restructures
-    "solid/validate-jsx-nesting": 2,
-    // security problems
-    "solid/no-innerhtml": 2,
-    "solid/jsx-no-script-url": 2,
-    // reactivity
-    "solid/components-return-once": 1,
-    "solid/no-destructure": 2,
-    "solid/prefer-for": 2,
-    "solid/reactivity": 1,
-    // these rules are mostly style suggestions
-    "solid/imports": 1,
-    "solid/style-prop": 1,
-    "solid/self-closing-comp": 1,
-    "solid/no-array-handlers": 0,
-    // 1.x APIs that no longer exist; prescriptive migration guidance
-    "solid/removed-api": 2,
-    // 2.0 requires the split createEffect(compute, effect) form
-    "solid/no-single-arg-create-effect": 2,
-    // the store read proxy is read-only; mutations go through the setter's draft
-    "solid/no-store-mutation-outside-setter": 2,
-    // writes inside memos/compute halves create cycles and throw in 2.0 dev
-    "solid/no-write-in-pure-computation": 2,
-    // signals that are never written (or never read) aren't being used as signals
-    "solid/no-unused-signal": 1,
-    // uncalled accessors as DOM attributes render stringified functions
-    "solid/no-accessor-as-prop": 2,
-    // enumerated attributes (draggable, tristate aria-*) want string tokens;
-    // boolean false removes the attribute, a different state than "false"
-    "solid/no-boolean-enumerated-attribute": 2,
-    // manual class-string building works but defeats granular class toggling
-    "solid/prefer-structured-class": 1,
-    // graduated from style to correctness in 2.0: only camelCase `onClick` is
-    // an event handler; lowercase forms are literal attributes
-    "solid/event-handlers": 2,
-    // className/htmlFor pass through as literal attributes the DOM ignores
-    "solid/no-react-specific-props": 2,
-    // server functions are core in 2.0; misplaced/ignored "use server"
-    // directives and broken module-level directive files are silent failures
-    "solid/valid-use-server": 2,
-    // a sync server function returns T during SSR but Promise<T> on the client
-    "solid/require-async-server-function": 2,
-    // editor-time mirror of the compiler's closure-capture validation
-    "solid/no-invalid-server-capture": 2,
-    // server functions never run where browser globals exist
-    "solid/no-browser-globals-in-server-function": 2,
+    ...solid.rules,
+    ...testingLibrary.configs.dom.rules,
+    "testing-library/consistent-data-testid": [
+      "warn",
+      { testIdPattern: "^[a-z_]+$" },
+    ],
+    "testing-library/no-debugging-utils": [
+      "warn",
+      { utilsToCheckFor: { debug: false } },
+    ],
+    "testing-library/prefer-explicit-assert": "warn",
+    "testing-library/prefer-user-event": "warn",
   },
-  "overrides": [
+  overrides: [
     {
-      "files": ["**/*.test.*"],
-      "plugins": ["vitest"],
-      "rules": {
-        "vitest/consistent-test-it": ["warn", { "withinDescribe": "test" }],
+      files: ["**/*.test.*"],
+      plugins: ["vitest"],
+      rules: {
+        "vitest/consistent-test-it": ["warn", { withinDescribe: "test" }],
         "vitest/max-expects": "off",
         "vitest/no-conditional-in-test": "off",
         "vitest/no-hooks": "off",
@@ -282,8 +262,8 @@
         "vitest/prefer-expect-assertions": [
           "warn",
           {
-            "onlyFunctionsWithExpectInLoop": true,
-            "onlyFunctionsWithExpectInCallback": true,
+            onlyFunctionsWithExpectInLoop: true,
+            onlyFunctionsWithExpectInCallback: true,
           },
         ],
         "vitest/prefer-lowercase-title": "off",
@@ -295,20 +275,21 @@
       },
     },
     {
-      "files": ["**/*.{config,stories}.*", "**/.storybook/**"],
-      "rules": {
-        "no-anonymous-default-export": "off",
-        "no-default-export": "off",
+      files: ["**/*.{config,stories}.*", "**/.storybook/**"],
+      rules: {
+        "import/no-anonymous-default-export": "off",
+        "import/no-default-export": "off",
+        "testing-library/prefer-screen-queries": "off",
       },
     },
     {
-      "files": [
+      files: [
         "**/*.{config,stories,dev}.*",
         "**/.storybook/**",
         "**/dev/**",
         "**/*.test.*",
       ],
-      "rules": {
+      rules: {
         "eslint/max-depth": "off",
         "eslint/max-lines": "off",
         "eslint/max-lines-per-function": "off",
@@ -320,12 +301,16 @@
       },
     },
     {
-      "files": ["apps/client/src/app/routes/**"],
-      "rules": {
+      files: ["apps/client/src/app/routes/**"],
+      rules: {
         "eslint/no-use-before-define": "off",
         "react/only-export-components": "off",
         "unicorn/filename-case": "off",
       },
     },
+    ...storybookConfigs.recommended.overrides.map(({ files, rules }) => ({
+      files: files.map(files => files.replace(/@\([\w|]+\)$/, "*")),
+      rules,
+    })),
   ],
-}
+});

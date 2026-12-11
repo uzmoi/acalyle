@@ -1,7 +1,7 @@
 import { Button, ControlGroup, TextInput, visuallyHidden } from "@acalyle/ui";
 import { RefreshCwIcon } from "@lucide/solid";
 import { useRouter } from "@tanstack/solid-router";
-import type { Component } from "solid-js";
+import { type Component, createUniqueId } from "solid-js";
 
 export const SearchBar: Component<{
   initialQuery?: string | undefined;
@@ -16,7 +16,7 @@ export const SearchBar: Component<{
     void router.invalidate();
   };
 
-  const id = "useId:SearchBar";
+  const id = createUniqueId();
 
   return (
     <form

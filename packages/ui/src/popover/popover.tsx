@@ -6,6 +6,7 @@ import {
   type Component,
   createContext,
   createEffect,
+  createUniqueId,
   omit,
   useContext,
 } from "solid-js";
@@ -28,8 +29,7 @@ export const Popover: Component<PopoverProps> & {
 } = props => {
   const rest = omit(props, "class", "onOpen", "onClose", "children");
 
-  // oxlint-disable-next-line no-magic-numbers
-  const popoverId = `popover-${Math.random().toString(32).slice(2)}`;
+  const popoverId = createUniqueId();
 
   createEffect(
     () => [props.onOpen, props.onClose],

@@ -1,4 +1,3 @@
-/* eslint-disable pure-module/pure-module */
 import { globalStyle } from "asarina";
 
 globalStyle("*, ::before, ::after", {
