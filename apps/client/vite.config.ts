@@ -23,6 +23,7 @@ export default defineConfig(({ command }) => ({
         "@emotion/hash": { unknown: "allow" },
       },
     }),
+    // oxlint-disable-next-line typescript/no-unsafe-call
     nitrogql({ include: ["**/*.graphql"] }),
     command === "build" &&
       !isStorybook &&
