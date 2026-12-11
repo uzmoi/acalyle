@@ -19,21 +19,21 @@
     "@solidjs/web": "^2.0.4",
     "asarina": "^0.2.2",
     "emnorst": "^1.0.0-next.2",
-    "nanostores": "^1.4.2",
+    "nanostores": "^1.5.5",
     "solid-js": "^2.0.4"
   },
   "devDependencies": {
     "@acalyle/eslint-config": "workspace:*",
     "@acalyle/tsconfig": "workspace:*",
-    "@microsoft/api-extractor": "^7.58.13",
+    "@microsoft/api-extractor": "^7.60.2",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "^3.0.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/user-event": "^14.6.6",
     "@vitest/coverage-v8": "^4.1.11",
-    "@wyw-in-js/vite": "^2.3.1",
+    "@wyw-in-js/vite": "^2.8.0",
     "happy-dom": "^21.0.0",
-    "unplugin-dts": "^1.0.3",
+    "unplugin-dts": "^1.1.2",
     "vite": "^8.2.6",
     "vitest": "^4.1.11"
   }
