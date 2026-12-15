@@ -64,7 +64,7 @@
     "@testing-library/user-event": "^14.6.6",
     "@unocss/eslint-config": "^66.13.1",
     "@vitest/coverage-v8": "^4.1.11",
-    "@wyw-in-js/vite": "^2.8.0",
+    "@wyw-in-js/vite": "2.3.1",
     "eslint-plugin-storybook": "10.6.10",
     "happy-dom": "^21.0.0",
     "storybook": "^10.6.9",

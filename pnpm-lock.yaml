@@ -369,8 +369,8 @@ importers:
         specifier: ^4.1.11
         version: 4.1.11(vitest@4.1.11)
       '@wyw-in-js/vite':
-        specifier: ^2.8.0
-        version: 2.8.0(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 2.3.1
+        version: 2.3.1(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1))
       eslint-plugin-storybook:
         specifier: 10.6.10
         version: 10.6.10(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
@@ -571,8 +571,8 @@ importers:
         specifier: ^4.1.11
         version: 4.1.11(vitest@4.1.11)
       '@wyw-in-js/vite':
-        specifier: ^2.8.0
-        version: 2.8.0(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 2.3.1
+        version: 2.3.1(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1))
       happy-dom:
         specifier: ^21.0.0
         version: 21.0.4
@@ -3408,24 +3408,16 @@ packages:
     resolution: {integrity: sha512-b5dyY5GtqR4VOOY0jzHcMtZvC5lCq2+ZPTQOCLBMnJM4CE/vyZXo4l/z2j6tC1dG4UkZS1QeQW7GIfGd9XZNiw==}
     engines: {node: '>=22.0.0'}
 
-  '@wyw-in-js/processor-utils@2.8.0':
-    resolution: {integrity: sha512-9FF8InKOExWnFYjKxgWn5DMXb24yeh7pzn2nWLfBSU+y8dW+Tr/PZJoTLWZr+SFpkqxdf6i3N3LK5a707qimPg==}
-    engines: {node: '>=22.0.0'}
-
   '@wyw-in-js/shared@2.3.0':
     resolution: {integrity: sha512-gkR+woMvjke4K26/7C3neWMuzZsxmHh0kZ9K/vBjxc//80tjK9wa7Iztx0J7G7JfB+UT42P/X2ZfeTh3/lV/aQ==}
     engines: {node: '>=22.0.0'}
 
-  '@wyw-in-js/shared@2.8.0':
-    resolution: {integrity: sha512-lxvwgwVNA7AOvi+B0XFndGaSCpzuTr1+DmzQPyggFd0voLr0HXOzB+HN7aFePAD/XUaQzq+gj3wuIAGyjnrh/A==}
+  '@wyw-in-js/transform@2.3.1':
+    resolution: {integrity: sha512-3D3h2SY4eB/0mDddxKg+40IqK/xRnBPIY/92qOWlmY1vztW55EpCQ5xsdq5CLpVAdC1YKt9UZGp0Ipvw/DmZBw==}
     engines: {node: '>=22.0.0'}
 
-  '@wyw-in-js/transform@2.8.0':
-    resolution: {integrity: sha512-ARZOlKGtuStet04R29KAP34gGCJTEkd7fzKZIMuUmoFmQGVjRuMVusxHGm6QJLvZQEZ9cXKOdUWDb6/v2Lw2Mw==}
-    engines: {node: '>=22.0.0'}
-
-  '@wyw-in-js/vite@2.8.0':
-    resolution: {integrity: sha512-5QTlMSOHCCeH79xHKedpxxebNhcChEeyCl9pxDHe9Zh0sBrBgEyu1thnBsrfHShq8WENSpfrUBQKHXcMUwdv+A==}
+  '@wyw-in-js/vite@2.3.1':
+    resolution: {integrity: sha512-X1fjh/z9VnfIF0PACr3Qo1Vk4xbOA7AUvWhZAbP/neoI1OTYQ7uid6nagqfSuuDNVwIBw0pXrUPX2Fd1ksdmcQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       vite: '>=3.2.7'
@@ -4354,6 +4346,10 @@ packages:
         optional: true
       ocache:
         optional: true
+
+  happy-dom@20.14.6:
+    resolution: {integrity: sha512-5DDsf4QmEIlRL6NkCv/fxSjYHHkZceL/IaYQdJc2h3G7DRTEai++VTjbfL0LB9geW2VrA3+vrjF3Efx+OTtX0Q==}
+    engines: {node: '>=20.0.0'}
 
   happy-dom@21.0.4:
     resolution: {integrity: sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==}
@@ -8510,12 +8506,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@wyw-in-js/processor-utils@2.8.0(supports-color@8.1.1)':
-    dependencies:
-      '@wyw-in-js/shared': 2.8.0(supports-color@8.1.1)
-    transitivePeerDependencies:
-      - supports-color
-
   '@wyw-in-js/shared@2.3.0(patch_hash=0c7926266cd490e4527ca57ff0091e1b175b10f854f463ba822cfbc4160b2a2c)(supports-color@8.1.1)':
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
@@ -8524,23 +8514,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@wyw-in-js/shared@2.8.0(supports-color@8.1.1)':
-    dependencies:
-      debug: 4.4.3(supports-color@8.1.1)
-      find-up: 5.0.0
-      minimatch: 11.0.10
-    transitivePeerDependencies:
-      - supports-color
-
-  '@wyw-in-js/transform@2.8.0(patch_hash=b60976443ff458504cde6fda320f636d3fc11be8f5c2030938c561709b2b5e30)(supports-color@8.1.1)(typescript@7.0.2)':
+  '@wyw-in-js/transform@2.3.1(patch_hash=b60976443ff458504cde6fda320f636d3fc11be8f5c2030938c561709b2b5e30)(supports-color@8.1.1)(typescript@7.0.2)':
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      '@jridgewell/trace-mapping': 0.3.31
-      '@wyw-in-js/processor-utils': 2.8.0(supports-color@8.1.1)
-      '@wyw-in-js/shared': 2.8.0(supports-color@8.1.1)
+      '@wyw-in-js/processor-utils': 2.3.0(supports-color@8.1.1)
+      '@wyw-in-js/shared': 2.3.0(patch_hash=0c7926266cd490e4527ca57ff0091e1b175b10f854f463ba822cfbc4160b2a2c)(supports-color@8.1.1)
       cosmiconfig: 8.3.6(typescript@7.0.2)
-      happy-dom: 21.0.4
-      minimatch: 11.0.10
+      happy-dom: 20.14.6
+      minimatch: 9.0.5
       oxc-parser: 0.131.0
       oxc-resolver: 11.24.2
       oxc-transform: 0.131.0
@@ -8553,10 +8534,10 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wyw-in-js/vite@2.8.0(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1))':
+  '@wyw-in-js/vite@2.3.1(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@wyw-in-js/shared': 2.8.0(supports-color@8.1.1)
-      '@wyw-in-js/transform': 2.8.0(patch_hash=b60976443ff458504cde6fda320f636d3fc11be8f5c2030938c561709b2b5e30)(supports-color@8.1.1)(typescript@7.0.2)
+      '@wyw-in-js/shared': 2.3.0(patch_hash=0c7926266cd490e4527ca57ff0091e1b175b10f854f463ba822cfbc4160b2a2c)(supports-color@8.1.1)
+      '@wyw-in-js/transform': 2.3.1(patch_hash=b60976443ff458504cde6fda320f636d3fc11be8f5c2030938c561709b2b5e30)(supports-color@8.1.1)(typescript@7.0.2)
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - bufferutil
@@ -9678,6 +9659,19 @@ snapshots:
       srvx: 1.0.8
     optionalDependencies:
       crossws: 0.4.17(srvx@1.0.8)
+
+  happy-dom@20.14.6:
+    dependencies:
+      '@types/node': 26.6.11
+      '@types/whatwg-mimetype': 3.0.2
+      '@types/ws': 8.18.1
+      buffer-image-size: 0.6.4
+      entities: 7.0.1
+      whatwg-mimetype: 3.0.0
+      ws: 8.21.1
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
 
   happy-dom@21.0.4:
     dependencies:
