@@ -60,10 +60,10 @@
     "@storybook/addon-docs": "10.6.10",
     "@tanstack/router-cli": "^1.168.1",
     "@tanstack/router-plugin": "^1.170.0",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/user-event": "^14.6.6",
     "@unocss/eslint-config": "^66.13.1",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "@wyw-in-js/vite": "2.3.1",
     "eslint-plugin-storybook": "10.6.10",
     "happy-dom": "^21.0.0",
@@ -72,6 +72,6 @@
     "unocss": "^66.13.1",
     "unplugin-dts": "^1.1.2",
     "vite": "^8.2.6",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   }
 }
