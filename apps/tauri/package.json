@@ -12,7 +12,7 @@
     "@acalyle/client": "workspace:*",
     "@acalyle/ui": "workspace:*",
     "@tauri-apps/api": "^1.6.0",
-    "nanostores": "^1.4.2"
+    "nanostores": "^1.5.5"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^1.6.3",

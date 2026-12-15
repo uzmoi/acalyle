@@ -11,6 +11,7 @@ describe("useEditableTags", () => {
     const tags = ["#hoge"] as Tag[];
 
     expect(state()).toBeNull();
+
     flush(() => {
       start(tags);
     });

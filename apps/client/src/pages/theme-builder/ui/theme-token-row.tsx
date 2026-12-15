@@ -1,5 +1,5 @@
 import { Button, Popover, Select, Spacer, TextInput } from "@acalyle/ui";
-import { LinkIcon, UnlinkIcon } from "@lucide/solid";
+import { LinkInterlockedIcon, UnlinkIcon } from "@lucide/solid";
 import { style } from "asarina";
 import { type Component, For, Show, createSignal } from "solid-js";
 import {
@@ -42,9 +42,9 @@ export const ThemeTokenRow: Component<{
                 props.onChange(color());
               }}
             >
-              <LinkIcon class=":uno: align-bottom [:is(:hover,:focus-visible)>&]:hidden">
+              <LinkInterlockedIcon class=":uno: align-bottom [:is(:hover,:focus-visible)>&]:hidden">
                 <title>Unlink</title>
-              </LinkIcon>
+              </LinkInterlockedIcon>
               <UnlinkIcon class=":uno: align-bottom [:not(:hover,:focus-visible)>&]:hidden">
                 <title>Unlink</title>
               </UnlinkIcon>

@@ -149,9 +149,12 @@ describe("onOpen, onClose", () => {
     const button = screen.getByRole("button");
 
     await user.click(button);
+
     expect(onOpen).toHaveBeenCalledOnce();
     expect(onClose).not.toHaveBeenCalled();
+
     await user.click(button);
+
     expect(onClose).toHaveBeenCalledOnce();
   });
 
@@ -173,6 +176,7 @@ describe("onOpen, onClose", () => {
 
     expect(onOpen1).toHaveBeenCalledOnce();
     expect(onOpen2).not.toHaveBeenCalled();
+
     onOpen1.mockReset();
 
     // Popover1 を閉じて Popover2 を開く (onClose1, onOpen2)

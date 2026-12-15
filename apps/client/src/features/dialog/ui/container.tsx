@@ -58,7 +58,6 @@ export const DialogContainer: Component = () => {
   };
 
   onSettled(() => {
-    // oxlint-disable-next-line unicorn/consistent-function-scoping
     const onKeyDown = (event: KeyboardEvent): void => {
       if (!event.defaultPrevented && event.key === "Escape" && state()) {
         event.preventDefault();

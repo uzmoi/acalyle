@@ -17,6 +17,7 @@ const storage = declareStorage({
 
 test("read", () => {
   vi.mocked(mockedStorage.getItem).mockReturnValueOnce("fuga");
+
   expect(storage.read()).toBe("parsed:fuga");
 });
 
@@ -24,6 +25,7 @@ test("debounced save", async () => {
   storage.save("piyo1");
   storage.save("piyo2");
   await vi.advanceTimersToNextTimerAsync();
+
   expect(mockedStorage.setItem).toHaveBeenCalledExactlyOnceWith(
     "session",
     "stringified:piyo2",
@@ -32,5 +34,6 @@ test("debounced save", async () => {
 
 test("remove", () => {
   storage.saveRaw(null);
+
   expect(mockedStorage.removeItem).toHaveBeenCalledExactlyOnceWith("session");
 });

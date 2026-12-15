@@ -4,6 +4,7 @@ import { derived } from "./derived";
 
 test("derive", () => {
   const store = derived(get => get({ get: () => 1 }));
+
   expect(store.get()).toBe(1);
 });
 
@@ -12,6 +13,7 @@ test("subscribe", () => {
   const derivedStore = derived(get => get(store));
 
   store.set(2);
+
   expect(derivedStore.get()).toBe(2);
 });
 
