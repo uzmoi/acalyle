@@ -60,7 +60,7 @@
     "@storybook/addon-docs": "10.6.10",
     "@tanstack/router-cli": "^1.168.1",
     "@tanstack/router-plugin": "^1.170.0",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/user-event": "^14.6.6",
     "@unocss/eslint-config": "^66.13.1",
     "@vitest/coverage-v8": "^5.1.2",
