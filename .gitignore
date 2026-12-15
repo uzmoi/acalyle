@@ -5,6 +5,7 @@ target/
 dist/
 storybook-static/
 .turbo/
+.vitest/
 
 _*
 !**/routes/**/_*

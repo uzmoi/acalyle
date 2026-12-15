@@ -70,5 +70,6 @@ upsert
 uzmoi
 valibot
 vite
+vitest
 warplist
 xxhash
